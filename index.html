@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historical Legacy</title>
-<meta name="claude:search" content="Sito promozionale di Historical Legacy, che presenta i Libri di Famiglia stampati e l'app per Android e iPhone. Mostra cosa contiene un libro, come nasce, come funziona l'app con codice di accesso e come richiederli via mail. Un pulsante Tema in alto apre un menu per scegliere il tema chiaro, scuro o predefinito. Verde oliva, avorio e salvia, come una pagina di presentazione di una piccola casa editrice.">
+<meta name="claude:search" content="Sito promozionale di Historical Legacy, che presenta i Libri di Famiglia stampati e l'app per Android e iPhone. Mostra cosa contiene un libro con pagine e schermate d'esempio sfogliabili, come nasce, come funziona l'app con codice di accesso e come richiederli via mail. Un pulsante Tema in alto apre un menu per scegliere il tema chiaro, scuro o predefinito. Verde oliva, avorio e salvia, come una pagina di presentazione di una piccola casa editrice.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -43,7 +43,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .links a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0}
 .links a:hover{color:var(--g)}
-@media(max-width:960px){.links{display:none}}
+@media(max-width:1060px){.links{display:none}}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .brand b,nav .btn{white-space:nowrap}
 .tema{position:relative;flex:none;margin-left:-8px}
@@ -165,6 +165,28 @@ background:var(--paper);color:#1D2119;box-shadow:-10px 0 0 -4px #2C4021,0 30px 5
 #cp{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px 'Source Serif 4',serif;cursor:pointer}
 .need{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;padding:0;list-style:none;max-width:760px}
 .need li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15.5px;background:var(--card)}
+/* esempi */
+.gh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font:28px/1 Georgia,serif;cursor:pointer;padding:0 0 4px}
+.gal .lead{margin:0 0 22px}
+.row{list-style:none;margin:0;padding:6px 2px 18px;display:flex;gap:clamp(16px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.row li{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.row span{font-size:15px;color:var(--mut);max-width:30ch}
+.row button{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.row img{display:block;height:auto}
+.pg img{width:clamp(220px,27vw,310px);aspect-ratio:1000/1415;border-radius:3px;box-shadow:0 18px 36px -18px rgba(20,30,10,.5),0 0 0 1px rgba(0,0,0,.06)}
+.ph{background:#11140d !important;padding:7px !important;border-radius:30px !important;box-shadow:0 18px 36px -16px rgba(10,15,5,.55),inset 0 0 0 2px #3a4033}
+.ph img{width:clamp(170px,19vw,215px);aspect-ratio:600/1298;border-radius:23px}
+.anon{font-size:14px;color:var(--mut);margin:4px 0 0}
+#lb{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+#lb::backdrop{background:rgba(10,12,8,.88)}
+#lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;flex:1;justify-content:center}
+#lb img{max-width:min(92vw,900px);max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:6px;background:#fff}
+#lb figcaption{font-size:16px;color:#e6e3d6;text-align:center}
+.lbb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lbb button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:15px 'Source Serif 4',serif;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
 footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px}
 </style>
@@ -199,7 +221,7 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
 <nav>
  <div class="in">
   <a class="brand" href="#top" aria-label="Historical Legacy, inizio pagina"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
-  <div class="links"><a href="#libro">Il libro</a><a href="#come">Come nasce</a><a href="#app">L'app</a><a href="#contatti">Contatti</a></div>
+  <div class="links"><a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a><a href="#contatti">Contatti</a></div>
   <a class="btn p" href="#contatti">Richiedi il tuo</a>
   <div class="tema"><button type="button" id="t-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="t-menu">Tema</button>
    <div id="t-menu" role="menu" aria-label="Tema del sito" hidden><button type="button" role="menuitemradio" id="t-chiaro" data-t="chiaro" aria-checked="false">Chiaro</button><button type="button" role="menuitemradio" id="t-scuro" data-t="scuro" aria-checked="false">Scuro</button><button type="button" role="menuitemradio" id="t-pred" data-t="" aria-checked="true">Predefinito</button></div>
@@ -287,7 +309,16 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  </div>
 </section>
 
-<section class="band alt" id="come">
+<section class="band alt gal" id="pagine" aria-labelledby="h-pagine">
+ <div class="in">
+  <div class="gh"><h2 id="h-pagine">Sfoglia alcune pagine</h2><div class="arr"><button type="button" class="prev" aria-label="Pagine precedenti">&#8249;</button><button type="button" class="next" aria-label="Pagine successive">&#8250;</button></div></div>
+  <p class="lead">Sette pagine da un libro vero: la copertina, l'albero, il racconto, la cronologia, le schede, gli alberi delle coppie e un documento d'archivio. Toccatene una per ingrandirla.</p>
+  <ul class="row" data-g="libro"><li><button type="button" class="pg" data-i="0"><img src="esempi/libro_copertina.jpg" alt="Pagina d'esempio del libro: la copertina" width="1000" height="1415" loading="lazy"></button><span>La copertina</span></li><li><button type="button" class="pg" data-i="1"><img src="esempi/libro_albero.jpg" alt="Pagina d'esempio del libro: l'albero di quattro generazioni" width="1000" height="1415" loading="lazy"></button><span>L'albero di quattro generazioni</span></li><li><button type="button" class="pg" data-i="2"><img src="esempi/libro_racconto.jpg" alt="Pagina d'esempio del libro: il racconto di un ramo della famiglia" width="1000" height="1415" loading="lazy"></button><span>Il racconto di un ramo della famiglia</span></li><li><button type="button" class="pg" data-i="3"><img src="esempi/libro_cronologia.jpg" alt="Pagina d'esempio del libro: la cronologia degli antenati" width="1000" height="1415" loading="lazy"></button><span>La cronologia degli antenati</span></li><li><button type="button" class="pg" data-i="4"><img src="esempi/libro_schede.jpg" alt="Pagina d'esempio del libro: le schede delle persone" width="1000" height="1415" loading="lazy"></button><span>Le schede delle persone</span></li><li><button type="button" class="pg" data-i="5"><img src="esempi/libro_alberi.jpg" alt="Pagina d'esempio del libro: gli alberi delle coppie" width="1000" height="1415" loading="lazy"></button><span>Gli alberi delle coppie</span></li><li><button type="button" class="pg" data-i="6"><img src="esempi/libro_documento.jpg" alt="Pagina d'esempio del libro: un atto d'archivio, con la trascrizione" width="1000" height="1415" loading="lazy"></button><span>Un atto d'archivio, con la trascrizione</span></li></ul>
+  <p class="anon">Pagine d'esempio: nomi e luoghi sono di fantasia, le immagini sono sfocate.</p>
+ </div>
+</section>
+
+<section class="band" id="come">
  <div class="in">
   <h2>Come nasce un libro</h2>
   <ol class="steps">
@@ -333,6 +364,15 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  </div>
 </section>
 
+<section class="band gal" id="schermate" aria-labelledby="h-schermate">
+ <div class="in">
+  <div class="gh"><h2 id="h-schermate">Uno sguardo all'app</h2><div class="arr"><button type="button" class="prev" aria-label="Schermate precedenti">&#8249;</button><button type="button" class="next" aria-label="Schermate successive">&#8250;</button></div></div>
+  <p class="lead">Così appare una famiglia sul telefono, dopo l'accesso con il codice. Toccate una schermata per ingrandirla.</p>
+  <ul class="row" data-g="app"><li><button type="button" class="ph" data-i="0"><img src="esempi/app_home.jpg" alt="Schermata d'esempio dell'app: la pagina iniziale della famiglia" width="600" height="1298" loading="lazy"></button><span>La pagina iniziale della famiglia</span></li><li><button type="button" class="ph" data-i="1"><img src="esempi/app_famiglia.jpg" alt="Schermata d'esempio dell'app: la famiglia vicina" width="600" height="1298" loading="lazy"></button><span>La famiglia vicina</span></li><li><button type="button" class="ph" data-i="2"><img src="esempi/app_storie.jpg" alt="Schermata d'esempio dell'app: le storie" width="600" height="1298" loading="lazy"></button><span>Le storie</span></li><li><button type="button" class="ph" data-i="3"><img src="esempi/app_grafici.jpg" alt="Schermata d'esempio dell'app: i grafici" width="600" height="1298" loading="lazy"></button><span>I grafici</span></li><li><button type="button" class="ph" data-i="4"><img src="esempi/app_persone.jpg" alt="Schermata d'esempio dell'app: tutte le persone" width="600" height="1298" loading="lazy"></button><span>Tutte le persone</span></li><li><button type="button" class="ph" data-i="5"><img src="esempi/app_scheda.jpg" alt="Schermata d'esempio dell'app: la scheda di una persona" width="600" height="1298" loading="lazy"></button><span>La scheda di una persona</span></li></ul>
+  <p class="anon">Schermate d'esempio: nomi e luoghi sono di fantasia, le immagini sono sfocate.</p>
+ </div>
+</section>
+
 <section class="band contact" id="contatti">
  <div class="in">
   <svg aria-hidden="true" style="width:96px;height:66px;color:var(--g)"><use href="#logo"/></svg>
@@ -349,12 +389,35 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
 </section>
 </main>
 
+<dialog id="lb" aria-label="Immagine ingrandita">
+ <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+ <div class="lbb"><button type="button" id="lbp">&#8249; Precedente</button><button type="button" id="lbn">Successiva &#8250;</button><button type="button" id="lbx">Chiudi</button></div>
+</dialog>
+
 <footer>
  <svg aria-hidden="true"><use href="#logo"/></svg>
  Historical Legacy · Libri di Famiglia e app · 2026
 </footer>
 
 <script>
+{
+ const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+ let items=[],k=0;
+ const show=n=>{k=(n+items.length)%items.length;const b=items[k],im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=b.parentElement.querySelector('span').textContent+' · '+(k+1)+' di '+items.length;if(!lb.open)lb.showModal()};
+ document.querySelectorAll('.row').forEach(row=>{
+  const bs=[...row.querySelectorAll('li > button')];
+  bs.forEach((b,i)=>b.addEventListener('click',()=>{items=bs;show(i)}));
+  const sec=row.closest('section'),step=()=>row.querySelector('li').getBoundingClientRect().width+24;
+  sec.querySelector('.prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
+  sec.querySelector('.next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
+  row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();row.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();row.scrollBy({left:-step()})}});
+ });
+ document.getElementById('lbp').addEventListener('click',()=>show(k-1));
+ document.getElementById('lbn').addEventListener('click',()=>show(k+1));
+ document.getElementById('lbx').addEventListener('click',()=>lb.close());
+ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+}
 {
  const btn=document.getElementById('t-btn'),menu=document.getElementById('t-menu');
  const items=[...menu.querySelectorAll('button')];
