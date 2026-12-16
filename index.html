@@ -23,7 +23,7 @@ img,svg{max-width:100%}
 a{color:var(--g)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,64px)}
+h1{font-size:clamp(36px,5.2vw,60px)}
 h2{font-size:clamp(34px,4.4vw,50px)}
 h3{font-size:26px}
 p{margin:0 0 1em;max-width:62ch}
@@ -58,7 +58,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 #t-menu button[aria-checked=true]{font-weight:600}
 #t-menu button[aria-checked=true]::before{background:var(--g);box-shadow:inset 0 0 0 2.5px var(--card)}
 @media(max-width:560px){nav .btn{display:none}.tema{margin-left:0}}
-@media(max-width:400px){.brand b{display:none}}
+@media(max-width:480px){nav .in{gap:12px}.brand{gap:8px}.brand svg{width:38px;height:27px}.brand b{font-size:20px;letter-spacing:.02em}#t-btn{padding:0 10px}}
+@media(max-width:340px){.brand b{font-size:17px}}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -233,7 +234,7 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
 <section class="band hero">
  <div class="in">
   <div>
-   <h1>La storia della vostra famiglia, <em>in un libro e in tasca.</em></h1>
+   <h1>Historical Legacy: L'eredità storica della vostra famiglia, <em>in un libro e in tasca.</em></h1>
    <p class="lead">Historical Legacy ricostruisce le generazioni della vostra famiglia e le raccoglie in un Libro di Famiglia stampato, con racconto, schede, alberi, documenti d'archivio e fotografie. Lo stesso libro vive anche in un'app per Android e iPhone, da sfogliare con un codice riservato.</p>
    <div class="cta"><a class="btn p" href="#contatti">Richiedi il libro della tua famiglia</a><a class="btn s" href="#app">Scopri l'app</a></div>
   </div>
