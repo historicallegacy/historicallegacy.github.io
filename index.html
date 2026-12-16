@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Legacy</title>
+<meta name="claude:search" content="Sito promozionale di Historical Legacy, che presenta i Libri di Famiglia stampati e l'app per Android e iPhone. Mostra cosa contiene un libro, come nasce, come funziona l'app con codice di accesso e come richiederli via mail. Un pulsante Tema in alto apre un menu per scegliere il tema chiaro, scuro o predefinito. Verde oliva, avorio e salvia, come una pagina di presentazione di una piccola casa editrice.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F5EF,#13160F);--ink:light-dark(#1D2119,#ECEAE1);--mut:light-dark(#5E6358,#A9AC9F);
+--card:light-dark(#fff,#1C2018);--line:light-dark(#DDDCCF,#343A2E);--g:light-dark(#3E5630,#A9C78F);
+--sage:light-dark(#E6EBDD,#1A2015);--sline:light-dark(#C9D4BC,#3A4632);--alt:light-dark(#EEEDE5,#181C14);
+--cream:#F1E3B8;--pale:#C9D4BC;--paper:#F6F5EF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-tema=chiaro]{color-scheme:light}:root[data-tema=scuro]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--g)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(34px,4.4vw,50px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 'Source Serif 4',serif;text-decoration:none;border:2px solid var(--g);cursor:pointer}
+.btn.p{background:var(--g);color:var(--bg)}
+.btn.s{background:none;color:var(--g)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g);margin-right:auto}
+.brand svg{width:46px;height:32px}
+.brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0}
+.links a:hover{color:var(--g)}
+@media(max-width:960px){.links{display:none}}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.brand b,nav .btn{white-space:nowrap}
+.tema{position:relative;flex:none;margin-left:-8px}
+#t-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:14px 'Source Serif 4',serif;cursor:pointer}
+#t-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#t-btn[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
+#t-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+#t-menu[hidden]{display:none}
+#t-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:15.5px 'Source Serif 4',serif;text-align:left;cursor:pointer}
+#t-menu button:hover,#t-menu button:focus-visible{background:var(--sage)}
+#t-menu button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g)}
+#t-menu button[aria-checked=true]{font-weight:600}
+#t-menu button[aria-checked=true]::before{background:var(--g);box-shadow:inset 0 0 0 2.5px var(--card)}
+@media(max-width:560px){nav .btn{display:none}.tema{margin-left:0}}
+@media(max-width:400px){.brand b{display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--g)}
+.hero .lead{margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:center;width:100%}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.scene{max-width:480px}}
+
+/* book cover */
+.book{position:absolute;left:6%;top:4%;width:62%;aspect-ratio:794/1123;transform:rotate(-4deg);border-radius:3px 8px 8px 3px;
+background:var(--paper);color:#1D2119;box-shadow:-10px 0 0 -4px #2C4021,0 30px 50px -18px rgba(20,30,10,.55),0 2px 0 rgba(0,0,0,.08);overflow:hidden;container-type:inline-size}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,rgba(0,0,0,.12),transparent)}
+.cv{position:absolute;inset:0;padding:9cqw 9cqw 0}
+.cv .top{display:flex;justify-content:space-between;font:400 3.3cqw/1 'IBM Plex Mono',monospace;color:#3E5630;padding-bottom:3cqw;border-bottom:1px solid #C9CBBE;letter-spacing:.12em}
+.cv .fa{font:italic 500 11cqw/1 'Cormorant Garamond',serif;color:#3E5630;margin-top:11cqw}
+.cv .nm{font:500 15cqw/.95 'Cormorant Garamond',serif;margin-top:1cqw}
+.cv .nm i{font-size:10cqw;color:#3E5630}
+.cv .sb{font:400 4cqw/1.4 'Source Serif 4',serif;margin-top:5cqw;color:#2a2f24}
+.cv svg.arcs{position:absolute;left:5%;right:5%;bottom:12cqw;width:90%}
+.cv .hl{position:absolute;left:0;right:0;bottom:6.5cqw;text-align:center;font:italic 500 5cqw/1 'Cormorant Garamond',serif;color:#3E5630;letter-spacing:.08em}
+
+/* phone */
+.phone{position:absolute;right:3%;bottom:2%;width:40%;aspect-ratio:9/19;border-radius:15% / 7%;background:#11140d;padding:2.6%;box-shadow:0 30px 50px -16px rgba(10,15,5,.6),inset 0 0 0 2px #3a4033;transform:rotate(3deg);container-type:inline-size}
+.scr{height:100%;border-radius:12.5% / 5.8%;overflow:hidden;background:#FAF8F1;color:#1D2119;display:flex;flex-direction:column}
+.scr header{background:#24361C;color:var(--cream);text-align:center;padding:13cqw 6cqw 6cqw}
+.scr header svg{width:34cqw;height:24cqw}
+.scr header b{display:block;font:600 11cqw/1 'Cormorant Garamond',serif;color:#fff}
+.scr header small{display:block;font-size:5cqw;color:var(--pale);margin-top:2cqw}
+.scr .body{padding:6cqw 8cqw;text-align:center;flex:1}
+.scr .body b{font:600 10cqw/1 'Cormorant Garamond',serif}
+.scr .dots{display:flex;justify-content:center;gap:5cqw;margin:5cqw 0 6cqw}
+.scr .dots i{width:5cqw;height:5cqw;border-radius:50%;border:.8cqw solid #3E5630}
+.scr .dots i.on{background:#3E5630}
+.scr .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
+.scr .pad span{display:grid;place-items:center;height:15cqw;border-radius:4cqw;background:#fff;border:1px solid #DDDCCF;font:600 8cqw/1 'Source Serif 4',serif}
+.scr .pad span:nth-child(10){grid-column:2}
+
+/* numbers */
+.nums{background:var(--sage);color:var(--ink)}
+.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums div{border-left:1px solid var(--sline);padding-left:18px}
+.nums b{display:block;font:600 clamp(44px,5.5vw,72px)/1 'Cormorant Garamond',serif;color:var(--g)}
+.nums span{color:var(--mut);font-size:16px}
+@media(max-width:760px){.nums .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+
+/* book contents */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.feat{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.feat li{border-top:1px solid var(--line);padding:16px 0 18px}
+.feat b{display:block;font:600 23px/1.15 'Cormorant Garamond',serif;color:var(--g);margin-bottom:4px}
+.feat span{font-size:16px;color:var(--mut)}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--paper);color:#1D2119;border-radius:6px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 50px -26px rgba(20,30,10,.45);border:1px solid #E2E1D6}
+.sheet .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #C9CBBE;padding-bottom:10px;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.sheet .hd h3{font-size:28px}
+.sheet .hd small{color:#5E6358;font-size:14px}
+.gen{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative}
+.gen+.gen{margin-top:26px}
+.gen+.gen::before{content:"";position:absolute;left:50%;top:-26px;height:26px;border-left:3px solid #3E5630}
+.pc{flex:1 1 0;max-width:150px;background:#fff;border:1px solid #CFCFC2;border-radius:6px;padding:8px 8px 7px;text-align:center;font-size:14px;line-height:1.3}
+.pc small{display:block;color:#6a6f63;font-size:13px}
+.pc.d{border:2px solid #3E5630;background:#EDF1E6}
+.pc.d b{color:#2C4021}
+.lab{display:block;text-align:center;font:italic 500 18px/1 'Cormorant Garamond',serif;color:#3E5630;margin:0 0 8px;width:100%}
+.note{font-size:13.5px;color:#6a6f63;margin:18px 0 0;text-align:center}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{position:relative;padding-top:58px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--bg);display:grid;place-items:center;font:600 24px/1 'Cormorant Garamond',serif}
+.steps li::after{content:"";position:absolute;top:22px;left:56px;right:-10px;border-top:2px dotted var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:600 24px/1.15 'Cormorant Garamond',serif;margin-bottom:6px}
+.steps span{font-size:16px;color:var(--mut)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.steps li:nth-child(2)::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}}
+.alt{background:var(--alt)}
+
+/* app */
+.app{background:var(--sage);color:var(--ink)}
+.app .split{align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:860px){.app .split{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;justify-self:center}
+.stage .phone{position:absolute;inset:auto;left:50%;top:50%;width:60%;transform:translate(-50%,-50%) rotate(-2deg)}
+.stage::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid var(--sline);box-shadow:0 0 0 40px rgba(62,86,48,.04),0 0 0 80px rgba(62,86,48,.03)}
+.af{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.af b{display:block;color:var(--g);font:600 22px/1.15 'Cormorant Garamond',serif}
+.af span{color:var(--mut);font-size:15.5px}
+@media(max-width:560px){.af{grid-template-columns:minmax(0,1fr)}}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.inst{grid-template-columns:minmax(0,1fr)}}
+.inst div{background:var(--card);border:1px solid var(--sline);border-radius:12px;padding:18px 18px 16px}
+.inst h3{color:var(--ink);font-size:24px;margin-bottom:6px}
+.inst p{font-size:15.5px;color:var(--mut);margin:0 0 10px}
+.inst .btn{min-height:44px;font-size:15px;padding:0 20px;white-space:nowrap}
+.ver{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* contact */
+.contact .in{text-align:center}
+.contact p{margin-inline:auto}
+.contact h2{margin-bottom:18px}
+.mail{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:22px 0 10px}
+.mail code{font:600 clamp(17px,2.2vw,22px)/1.3 'Source Serif 4',serif;color:var(--g);overflow-wrap:anywhere}
+#cp{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px 'Source Serif 4',serif;cursor:pointer}
+.need{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;padding:0;list-style:none;max-width:760px}
+.need li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15.5px;background:var(--card)}
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
+footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="56 92 288 200">
+  <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 262C170 244 120 240 68 250L68 274C120 264 170 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C170 272 120 268 68 278M200 292C170 276 120 272 70 282" stroke-width="1"/>
+   <path d="M174 252C140 246 110 246 84 250M174 258C140 252 110 252 84 256M174 264C140 258 110 258 84 262M174 271C140 264 110 264 84 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262C230 244 280 240 332 250L332 274C280 264 230 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C230 272 280 268 332 278M200 292C230 276 280 272 330 282" stroke-width="1"/>
+   <path d="M226 252C260 246 290 246 316 250M226 258C260 252 290 252 316 256M226 264C260 258 290 258 316 262M226 271C260 264 290 264 316 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262L200 284" stroke-width="1.6"/>
+   <g transform="translate(95 96.2) scale(1.05)">
+    <path d="M66 156C76 124 89 84 100 54M134 156C124 124 111 84 100 54" stroke-width="7"/>
+    <path d="M80 121C91 113 109 113 120 121" stroke-width="5"/>
+    <path d="M100 54C92 50 84 52 75 57M100 54C108 50 116 52 125 57M97 63C88 66 80 69 71 71M103 63C112 66 120 69 129 71" stroke-width="2"/>
+   </g>
+  </g>
+  <g fill="currentColor" transform="translate(95 96.2) scale(1.05)">
+   <ellipse cx="100" cy="37" rx="5" ry="12"/>
+   <ellipse cx="85" cy="43" rx="4.5" ry="11" transform="rotate(-38 85 43)"/><ellipse cx="115" cy="43" rx="4.5" ry="11" transform="rotate(38 115 43)"/>
+   <ellipse cx="73" cy="55" rx="4" ry="10" transform="rotate(-62 73 55)"/><ellipse cx="127" cy="55" rx="4" ry="10" transform="rotate(62 127 55)"/>
+   <ellipse cx="66" cy="71" rx="3.6" ry="9" transform="rotate(-84 66 71)"/><ellipse cx="134" cy="71" rx="3.6" ry="9" transform="rotate(84 134 71)"/>
+   <circle cx="90" cy="61" r="3.6"/><circle cx="110" cy="61" r="3.6"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="#top" aria-label="Historical Legacy, inizio pagina"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
+  <div class="links"><a href="#libro">Il libro</a><a href="#come">Come nasce</a><a href="#app">L'app</a><a href="#contatti">Contatti</a></div>
+  <a class="btn p" href="#contatti">Richiedi il tuo</a>
+  <div class="tema"><button type="button" id="t-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="t-menu">Tema</button>
+   <div id="t-menu" role="menu" aria-label="Tema del sito" hidden><button type="button" role="menuitemradio" id="t-chiaro" data-t="chiaro" aria-checked="false">Chiaro</button><button type="button" role="menuitemradio" id="t-scuro" data-t="scuro" aria-checked="false">Scuro</button><button type="button" role="menuitemradio" id="t-pred" data-t="" aria-checked="true">Predefinito</button></div>
+  </div>
+ </div>
+</nav>
+
+<main id="top">
+<section class="band hero">
+ <div class="in">
+  <div>
+   <h1>La storia della vostra famiglia, <em>in un libro e in tasca.</em></h1>
+   <p class="lead">Historical Legacy ricostruisce le generazioni della vostra famiglia e le raccoglie in un Libro di Famiglia stampato, con racconto, schede, alberi, documenti d'archivio e fotografie. Lo stesso libro vive anche in un'app per Android e iPhone, da sfogliare con un codice riservato.</p>
+   <div class="cta"><a class="btn p" href="#contatti">Richiedi il libro della tua famiglia</a><a class="btn s" href="#app">Scopri l'app</a></div>
+  </div>
+  <div class="scene" aria-label="Copertina di un Libro di Famiglia accanto a un telefono con l'app Historical Legacy" role="img">
+   <div class="book">
+    <div class="cv">
+     <div class="top"><span>LIBRO DI FAMIGLIA</span><span>1700 — 2026</span></div>
+     <div class="fa">Famiglia</div>
+     <div class="nm">Il vostro<br>cognome</div>
+     <div class="sb">Gli antenati, i figli, i nipoti: generazioni di storia raccolte in un unico volume.</div>
+     <svg class="arcs" viewBox="0 0 300 160" aria-hidden="true">
+      <g fill="none" stroke="#C9CBBE" stroke-width="1"><path d="M10 160A140 140 0 0 1 290 160"/><path d="M36 160A114 114 0 0 1 264 160"/><path d="M62 160A88 88 0 0 1 238 160"/><path d="M88 160A62 62 0 0 1 212 160"/></g>
+      <svg x="105" y="96" width="90" height="62" style="color:#3E5630"><use href="#logo"/></svg>
+     </svg>
+     <div class="hl">Historical Legacy</div>
+    </div>
+   </div>
+   <div class="phone">
+    <div class="scr">
+     <header><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b><small>I libri di famiglia</small></header>
+     <div class="body"><b>Accesso</b>
+      <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band nums" aria-label="I libri realizzati finora">
+ <div class="in">
+  <div><b>5</b><span>famiglie già raccontate</span></div>
+  <div><b>1.115</b><span>persone ricostruite, con scheda</span></div>
+  <div><b>1694</b><span>l'anno dell'antenato più lontano</span></div>
+  <div><b>~100</b><span>pagine per libro, formato A4</span></div>
+ </div>
+</section>
+
+<section class="band" id="libro">
+ <div class="in split">
+  <div>
+   <h2>Un libro da tenere, leggere e tramandare</h2>
+   <p class="lead" style="margin-top:18px">Ogni Libro di Famiglia nasce dall'albero genealogico e dai documenti della famiglia, e diventa un volume curato pagina per pagina.</p>
+   <ul class="feat">
+    <li><b>Il racconto</b><span>Le vicende della famiglia scritte come una storia: luoghi, mestieri, matrimoni, partenze.</span></li>
+    <li><b>Le schede</b><span>Una scheda numerata per ogni persona, con date, luoghi e legami.</span></li>
+    <li><b>Gli alberi</b><span>Un diagramma per ogni coppia, dai nonni ai figli, con la linea diretta in verde.</span></li>
+    <li><b>Il ventaglio</b><span>Gli antenati disposti a ventaglio, generazione dopo generazione.</span></li>
+    <li><b>I documenti</b><span>Atti di nascita, matrimonio e morte dagli archivi, con la trascrizione.</span></li>
+    <li><b>Le fotografie</b><span>I ritratti e le foto di famiglia, ciascuno con la sua didascalia.</span></li>
+    <li><b>Gli indici</b><span>Luoghi, date e nomi, per ritrovare chiunque in un attimo.</span></li>
+    <li><b>Stampa e PDF</b><span>Volume stampato con copertina, e una copia digitale da condividere.</span></li>
+   </ul>
+  </div>
+  <figure class="sheet" style="margin:0" aria-label="Esempio di pagina con l'albero di una coppia">
+   <div class="hd"><h3>Albero della coppia</h3><small>una pagina del libro</small></div>
+   <div class="gen"><span class="lab">I nonni</span>
+    <div class="pc">Nonno paterno<small>scheda 21</small></div><div class="pc">Nonna paterna<small>scheda 22</small></div>
+    <div class="pc d"><b>Nonno materno</b><small>scheda 23</small></div><div class="pc d"><b>Nonna materna</b><small>scheda 24</small></div>
+   </div>
+   <div class="gen"><span class="lab">I genitori</span>
+    <div class="pc">Padre<small>scheda 11</small></div><div class="pc d"><b>Madre</b><small>scheda 12</small></div>
+   </div>
+   <div class="gen"><span class="lab">La coppia</span>
+    <div class="pc d"><b>Lui</b><small>scheda 5</small></div><div class="pc">Lei<small>scheda 6</small></div>
+   </div>
+   <div class="gen"><span class="lab">I figli</span>
+    <div class="pc d"><b>Figlio</b><small>scheda 1</small></div><div class="pc">Figlia<small>scheda 2</small></div><div class="pc">Figlio<small>scheda 3</small></div>
+   </div>
+   <p class="note">Esempio di impaginazione: in verde la linea diretta. Ogni nome rimanda alla sua scheda.</p>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="come">
+ <div class="in">
+  <h2>Come nasce un libro</h2>
+  <ol class="steps">
+   <li><b>Raccogliamo</b><span>L'albero genealogico, i documenti di casa, le foto e i ricordi di chi c'era.</span></li>
+   <li><b>Cerchiamo</b><span>Gli atti negli archivi di stato civile, letti e trascritti uno per uno.</span></li>
+   <li><b>Scriviamo</b><span>Racconto, schede, alberi e indici, impaginati con lo stile Historical Legacy.</span></li>
+   <li><b>Consegniamo</b><span>Il volume pronto per la stampa, il PDF e l'accesso alla famiglia nell'app.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band app" id="app">
+ <div class="in split">
+  <div class="stage" role="img" aria-label="Telefono con la schermata di accesso dell'app Historical Legacy">
+   <div class="phone">
+    <div class="scr">
+     <header><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b><small>I libri di famiglia</small></header>
+     <div class="body"><b>Accesso</b>
+      <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <h2>Il libro, sempre con voi</h2>
+   <p class="lead" style="margin-top:18px">L'app Historical Legacy porta ogni Libro di Famiglia sul telefono: le storie, le persone, l'albero e i documenti, da consultare ovunque e da mostrare a tavola, alle feste, ai nipoti.</p>
+   <ul class="af">
+    <li><b>Un codice per famiglia</b><span>Quattro cifre aprono solo la vostra famiglia: nessun nome è visibile prima.</span></li>
+    <li><b>Accesso rapido</b><span>Il telefono ricorda le famiglie già aperte, a un tocco dalla prima pagina.</span></li>
+    <li><b>Persone e albero</b><span>Ogni scheda è collegata a genitori, coniugi e figli: si naviga di parente in parente.</span></li>
+    <li><b>Cronologia e grafici</b><span>Le generazioni, gli anni e i luoghi di nascita a colpo d'occhio.</span></li>
+    <li><b>Anche senza rete</b><span>Tutto è dentro l'app: funziona in campagna, in viaggio, in archivio.</span></li>
+    <li><b>Chiaro o scuro</b><span>Segue il tema del telefono, per leggere bene di giorno e di sera.</span></li>
+   </ul>
+   <div class="inst">
+    <div><h3>Android</h3><p>Si installa da un file APK, con la guida passo passo. Chiedetelo per mail insieme al vostro codice.</p></div>
+    <div><h3>iPhone</h3><p>Aprite l'app in Safari, poi Condividi e Aggiungi alla schermata Home.</p><a class="btn p" href="https://luigiandrisanimain-cmd.github.io/historical-legacy/">Apri l'app per iPhone</a></div>
+   </div>
+   <p class="ver">Versione attuale 2.2 · una sola app per tutte le famiglie</p>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contatti">
+ <div class="in">
+  <svg aria-hidden="true" style="width:96px;height:66px;color:var(--g)"><use href="#logo"/></svg>
+  <h2>Raccontiamo la vostra famiglia</h2>
+  <p class="lead">Scriveteci per un Libro di Famiglia, per un aggiornamento del vostro, o per ricevere il codice dell'app.</p>
+  <div class="mail">
+   <a href="mailto:family.historicallegacy@gmail.com"><code id="addr">family.historicallegacy@gmail.com</code></a>
+   <button id="cp" type="button">Copia indirizzo</button>
+  </div>
+  <ul class="need" aria-label="Cosa serve per cominciare">
+   <li>L'albero su MyHeritage</li><li>Documenti e atti di casa</li><li>Fotografie di famiglia</li><li>I ricordi dei più anziani</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer>
+ <svg aria-hidden="true"><use href="#logo"/></svg>
+ Historical Legacy · Libri di Famiglia e app · 2026
+</footer>
+
+<script>
+{
+ const btn=document.getElementById('t-btn'),menu=document.getElementById('t-menu');
+ const items=[...menu.querySelectorAll('button')];
+ const open=v=>{menu.hidden=!v;btn.setAttribute('aria-expanded',String(v));if(v)(items.find(i=>i.getAttribute('aria-checked')==='true')||items[0]).focus({preventScroll:true})};
+ btn.addEventListener('click',()=>open(menu.hidden));
+ items.forEach(x=>x.addEventListener('click',()=>{
+  const t=x.dataset.t;
+  if(t)document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema;
+  items.forEach(y=>y.setAttribute('aria-checked',String(y===x)));
+  open(false);btn.focus({preventScroll:true});
+ }));
+ menu.addEventListener('keydown',e=>{
+  const i=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();items[(i+items.length-1)%items.length].focus()}
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus({preventScroll:true})}});
+ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.tema'))open(false)});
+}
+{
+ const b=document.getElementById('cp');
+ b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('addr').textContent);b.textContent='Copiato'}
+  catch(e){b.textContent='Selezionalo e copia'}
+  setTimeout(()=>{b.textContent='Copia indirizzo'},2200);
+ });
+}
+</script>
+</body>
+</html>
