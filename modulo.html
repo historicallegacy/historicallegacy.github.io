@@ -274,10 +274,22 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 
  <fieldset>
   <legend>La persona principale e gli antenati</legend>
-  <p class="hint">Scrivete quello che sapete, anche se incompleto o incerto («nato verso il 1890, forse a Taranto»). Per le donne il cognome da nubile. Lasciate in bianco quello che non conoscete.</p>
+  <p class="hint">Scrivete quello che sapete, anche se incompleto o incerto («nato verso il 1890, forse a Taranto»). Per le donne il cognome da nubile. Lasciate in bianco quello che non conoscete. Se il libro racconta una coppia, più sotto compare anche la sezione per gli antenati del coniuge.</p>
   <p class="num">Ogni persona ha un numero, come si usa in genealogia: il padre del n. X è il n. 2X, la madre il n. 2X + 1. Così il padre della persona principale è il 2 e la madre il 3; i genitori del 2 sono il 4 e il 5.</p>
   <div class="people" id="pp1"></div>
   <details class="more" id="d_bis"><summary>Aggiungi i bisnonni (n. 8–15)</summary><div class="people" id="pp2"></div></details>
+  <details class="more" id="d_tri"><summary>Aggiungi i trisavoli (n. 16–31)</summary><div class="people" id="pp3"></div></details>
+  <label class="f" style="margin-top:16px"><span>Altri antenati più lontani: numero o parentela (i genitori del n. 16 sono il 32 e il 33), nome, date e luoghi</span><textarea id="x_altri"></textarea></label>
+ </fieldset>
+
+ <fieldset id="fs_coniuge" hidden>
+  <legend>Gli antenati del coniuge</legend>
+  <p class="hint">Il libro racconta una coppia: servono anche gli avi del coniuge. I suoi dati li avete già scritti qui sopra, nella scheda «C».</p>
+  <p class="num">Qui la numerazione riparte dal coniuge, che diventa il n. 1: suo padre è il 2, sua madre il 3, i genitori del 2 sono il 4 e il 5, e così via.</p>
+  <div class="people" id="qq1"></div>
+  <details class="more" id="e_bis"><summary>Aggiungi i bisnonni del coniuge (n. 8–15)</summary><div class="people" id="qq2"></div></details>
+  <details class="more" id="e_tri"><summary>Aggiungi i trisavoli del coniuge (n. 16–31)</summary><div class="people" id="qq3"></div></details>
+  <label class="f" style="margin-top:16px"><span>Altri antenati del coniuge più lontani: numero o parentela, nome, date e luoghi</span><textarea id="y_altri"></textarea></label>
  </fieldset>
 
  <fieldset>
@@ -443,12 +455,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MB=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
 
 /* persone: numerazione dei genealogisti */
-const P=[['1','Persona principale'],['C','Coniuge del n. 1'],['2','Padre'],['3','Madre'],['4','Nonno paterno'],['5','Nonna paterna'],['6','Nonno materno'],['7','Nonna materna']];
-for(let n=8;n<16;n++)P.push([String(n),n%2?`Bisnonna, madre del n. ${(n-1)/2}`:`Bisnonno, padre del n. ${n/2}`]);
+const ruolo=n=>{if(n===2)return 'Padre';if(n===3)return 'Madre';if(n<8)return ['Nonno paterno','Nonna paterna','Nonno materno','Nonna materna'][n-4];const g=n<16?'Bisnonn':'Trisavol';return n%2?`${g}a, madre del n. ${(n-1)/2}`:`${g}o, padre del n. ${n/2}`};
+/* P: la persona principale (1), il coniuge (C) e gli antenati 2-31; Q: gli antenati del coniuge 2-31, che per loro è il n. 1 */
+const P=[['1','Persona principale'],['C','Coniuge del n. 1']],Q=[];
+for(let n=2;n<32;n++){P.push([String(n),ruolo(n)]);Q.push([String(n),ruolo(n)])}
 const PF=[['nome','Nome e cognome','w'],['nasc','Data di nascita',''],['luogo','Luogo di nascita',''],['morte','Data e luogo di morte',''],['note','Mestiere e note','']];
-const card=([n,r])=>`<div class="pers"><h4><i>${n}</i>${r}</h4><div class="grid">${PF.map(([k,l,w])=>`<label class="f ${w}"><span>${l}</span><input type="text" id="p${n}_${k}" autocomplete="off"></label>`).join('')}</div></div>`;
-$('pp1').innerHTML=P.slice(0,8).map(card).join('');
-$('pp2').innerHTML=P.slice(8).map(card).join('');
+const card=pre=>([n,r])=>`<div class="pers"><h4><i>${n}</i>${r}</h4><div class="grid">${PF.map(([k,l,w])=>`<label class="f ${w}"><span>${l}</span><input type="text" id="${pre}${n}_${k}" autocomplete="off"></label>`).join('')}</div></div>`;
+$('pp1').innerHTML=P.slice(0,8).map(card('p')).join('');
+$('pp2').innerHTML=P.slice(8,16).map(card('p')).join('');
+$('pp3').innerHTML=P.slice(16).map(card('p')).join('');
+$('qq1').innerHTML=Q.slice(0,6).map(card('q')).join('');
+$('qq2').innerHTML=Q.slice(6,14).map(card('q')).join('');
+$('qq3').innerHTML=Q.slice(14).map(card('q')).join('');
+const coppia=()=>$('lt_coppia').checked;
 
 /* consensi del Modulo 2, sezione 8 */
 const C=[['a','Pubblicazione nel libro (PDF e stampato) e nell\u2019app dei miei dati e delle mie fotografie'],
@@ -467,7 +486,7 @@ const radio=n=>form.querySelector(`input[name="${n}"]:checked`)?.value||'';
 const fields=()=>[...form.querySelectorAll('input,textarea')].filter(e=>e.id&&e.type!=='file'&&e.id!=='sito_web');
 const save=()=>{try{const d={};fields().forEach(e=>d[e.id]=/checkbox|radio/.test(e.type)?e.checked:e.value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)fields().forEach(e=>{if(e.id in d){if(/checkbox|radio/.test(e.type))e.checked=!!d[e.id];else e.value=d[e.id]}});
- if(d&&P.slice(8).some(([n])=>d[`p${n}_nome`]))$('d_bis').open=true}catch(e){}
+ if(d)[['d_bis','p',8,16],['d_tri','p',16,32],['e_bis','q',8,16],['e_tri','q',16,32]].forEach(([id,pre,a,b])=>{for(let n=a;n<b;n++)if(d[`${pre}${n}_nome`])$(id).open=true})}catch(e){}
 let tm;form.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,300)});form.addEventListener('change',save);
 
 /* passi */
@@ -479,7 +498,7 @@ function go(n,scroll=true){
  cur=n;document.querySelectorAll('.panel').forEach((p,i)=>p.hidden=i!==n);
  steps.forEach((b,i)=>{b.toggleAttribute('aria-current',false);if(i===n)b.setAttribute('aria-current','step');b.classList.toggle('done',i<n)});
  $('cur').textContent=n<4?`Passo ${n+1} di 4 · ${names[n]}`:'Richiesta inviata';
- $('fs_ged').hidden=!ged();
+ $('fs_ged').hidden=!ged();$('fs_coniuge').hidden=!coppia();
  if(scroll)scrollTo({top:document.querySelector('header.top').offsetHeight+document.querySelector('nav').offsetHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function check(n){
@@ -490,7 +509,7 @@ steps.forEach((b,i)=>b.addEventListener('click',()=>{if(i>cur){for(let k=cur;k<i
 form.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(n>cur&&!check(cur))return;go(n)}));
 form.addEventListener('submit',e=>e.preventDefault());
 $('s_copie').addEventListener('input',()=>{if(+$('s_copie').value>0)$('s_stampa').checked=true});
-form.addEventListener('change',e=>{if(e.target.name==='partenza')$('fs_ged').hidden=!ged()});
+form.addEventListener('change',e=>{if(e.target.name==='partenza')$('fs_ged').hidden=!ged();if(e.target.name==='l_tipo')$('fs_coniuge').hidden=!coppia()});
 
 /* moduli da stampare (e da allegare alla mail) */
 const B=b=>b?'\u2612':'\u2610';
@@ -501,7 +520,11 @@ const head=(t,s)=>`<div class="dh"><svg aria-hidden="true"><use href="#logo"/></
 const oggi=()=>new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
 const files={firmati:[],ged:[],doc:[]};
 function doc(){
- const persone=P.map(([n,r])=>`<tr><td>${n}</td><td>${r}</td>${PF.map(([k])=>`<td>${esc(val(`p${n}_${k}`))}</td>`).join('')}</tr>`).join('');
+ /* nella stampa: sempre fino ai bisnonni, i trisavoli solo se compilati */
+ const pieno=(pre,n)=>PF.some(([k])=>val(`${pre}${n}_${k}`));
+ const tab=(L,pre)=>`<table><tr><th>N.</th><th>Parentela</th>${PF.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${L.filter(([n])=>!(+n>=16)||pieno(pre,n)).map(([n,r])=>`<tr><td>${n}</td><td>${r}</td>${PF.map(([k])=>`<td>${esc(val(`${pre}${n}_${k}`))}</td>`).join('')}</tr>`).join('')}</table>`;
+ const persone=tab(P,'p')+(val('x_altri')?`<p><b>Altri antenati più lontani</b></p>${txt('x_altri')}`:'');
+ const coniuge=coppia()?`<h2>3 bis. Gli antenati del coniuge (il coniuge è il n. 1)</h2>${tab(Q,'q')}${val('y_altri')?`<p><b>Altri antenati del coniuge più lontani</b></p>${txt('y_altri')}`:''}`:'';
  const m1=`<section class="mod">${head('Modulo 1 \u2013 Richiesta del Libro di Famiglia e dell\u2019App',`Historical Legacy APS \u00b7 compilato online il ${oggi()}`)}
  <div class="box">Il contributo associativo è di 69,00 € (29,00 € se si fornisce il file GED), più la quota associativa di 15,00 € per il primo anno. Si versa solo dopo la prima valutazione del Direttivo e dopo che l\u2019Associazione ha comunicato al richiedente la fattibilità e la previsione di scoperta genealogica.</div>
  <h2>1. Chi fa la richiesta</h2>${kv([['Nome e cognome',val('r_nome')],['Email',val('r_email')],['Telefono',val('r_tel')],['Indirizzo',val('r_ind')],['CAP, comune e provincia',val('r_cap')],['Codice fiscale',val('r_cf').toUpperCase()],['Socio dell\u2019Associazione?',radio('r_socio')]])}
@@ -510,7 +533,7 @@ function doc(){
  <p>${B(val('s_albero'))} Albero genealogico &nbsp; ${B(val('s_pdf'))} Libro di Famiglia in PDF &nbsp; ${B(val('s_app'))} Famiglia nell\u2019App &nbsp; ${B(val('s_stampa'))} Libro stampato, copie: ${esc(val('s_copie'))||'____'}</p>
  ${kv([['Il libro racconta',radio('l_tipo')],['Titolo desiderato',val('l_titolo')],['Curatori («a cura di»)',val('l_cura')],['Occasione o data',val('l_occ')],['Indirizzo di spedizione',val('l_sped')]])}
  <h2>3. La persona principale e gli antenati</h2>
- <table><tr><th>N.</th><th>Parentela</th>${PF.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${persone}</table>
+ ${persone}${coniuge}
  <h2>4. Matrimoni conosciuti</h2>${txt('x_matr')}
  <h2>5. Fratelli, figli e nipoti</h2>${txt('x_disc')}
  <h2>6. Storie, aneddoti e ricordi di famiglia</h2>${txt('x_storie')}
@@ -575,13 +598,15 @@ form.addEventListener('click',e=>{const b=e.target.closest('.files button');if(b
 
 /* invio */
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(r.error);r.readAsDataURL(f)});
+const riga=(pre,n)=>PF.map(([k,l])=>{const v=val(`${pre}${n}_${k}`);return v?(k==='nome'?v:`${l.toLowerCase()}: ${v}`):''}).filter(Boolean).join(' · ');
 function sezioni(){
  const s=(t,r)=>({titolo:t,righe:r.filter(([,v])=>v)});
  const servizi=[['s_albero','Albero genealogico'],['s_pdf','Libro di Famiglia in PDF'],['s_app','Famiglia nell\u2019App'],['s_stampa','Libro stampato']].filter(([i])=>val(i)).map(([,t])=>t).join(', ');
  return [
   s('Servizi richiesti',[['Da dove partiamo',radio('partenza')],['Contributo previsto',ged()?'29,00 € + quota associativa 15,00 €':'69,00 € + quota associativa 15,00 €'],['Servizi',servizi],['Copie stampate',val('s_copie')],['Socio',radio('r_socio')]]),
   s('Il libro',[['Racconta',radio('l_tipo')],['Titolo',val('l_titolo')],['Curatori',val('l_cura')],['Occasione o data',val('l_occ')],['Indirizzo di spedizione',val('l_sped')],['Codice fiscale',val('r_cf').toUpperCase()]]),
-  s('Persone',P.map(([n,r])=>[`${n}. ${r}`,PF.map(([k,l])=>{const v=val(`p${n}_${k}`);return v?(k==='nome'?v:`${l.toLowerCase()}: ${v}`):''}).filter(Boolean).join(' · ')])),
+  s('Persone',[...P.map(([n,r])=>[`${n}. ${r}`,riga('p',n)]),['Altri antenati più lontani',val('x_altri')]]),
+  ...(coppia()?[s('Antenati del coniuge (il coniuge è il n. 1)',[...Q.map(([n,r])=>[`${n}. ${r}`,riga('q',n)]),['Altri antenati più lontani',val('y_altri')]])]:[]),
   s('Racconti e famiglia',[['Matrimoni',val('x_matr')],['Fratelli, figli e nipoti',val('x_disc')],['Storie e ricordi',val('x_storie')],['Foto e documenti',val('f_desc')]]),
   s('Privacy',[['Informativa letta',val('p_letto')?'Sì':'No'],...C.map(([k,t])=>[`${k}) ${t}`,radio('c_'+k)==='si'?'Consenso dato':'Consenso negato'])]),
   s('Moduli firmati',[['Stato',files.firmati.length?`${files.firmati.length} file allegati`:(val('f_dopo')?'Li firmerà e invierà dopo la valutazione':'')]])
