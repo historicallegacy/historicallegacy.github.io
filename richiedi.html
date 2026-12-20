@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richiedi il Libro di Famiglia</title>
+<meta name="claude:search" content="Pagina di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app. Spiega che Historical Legacy è un'associazione di promozione sociale senza scopo di lucro, le sue finalità, il contributo associativo e la quota del primo anno, e che si versa solo dopo la valutazione del Direttivo. Un pulsante apre i moduli di richiesta e privacy da compilare, stampare, firmare e caricare. Illustrazione di un registro d'archivio con fotografie antiche e lente, in verde oliva e avorio.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F5EF,#13160F);--ink:light-dark(#1D2119,#ECEAE1);--mut:light-dark(#5E6358,#A9AC9F);
+--card:light-dark(#fff,#1C2018);--line:light-dark(#DDDCCF,#343A2E);--g:light-dark(#3E5630,#A9C78F);
+--sage:light-dark(#E6EBDD,#1A2015);--sline:light-dark(#C9D4BC,#3A4632);--alt:light-dark(#EEEDE5,#181C14);
+--deep:light-dark(#2C4021,#0E120B);--cream:#F1E3B8;--sepia:light-dark(#8A5A2B,#D9A66B);--paper:#F6F5EF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--g)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,58px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:25px}
+p{margin:0 0 1em;max-width:64ch}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 'Source Serif 4',serif;text-decoration:none;border:2px solid var(--g);cursor:pointer;text-align:center}
+.btn.p{background:var(--g);color:var(--bg)}
+.btn.s{background:none;color:var(--g)}
+.btn.big{min-height:54px;padding:0 26px;font-size:17px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g);margin-right:auto}
+.brand svg{width:46px;height:32px;flex:none}
+.brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
+nav .back{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}
+nav .back:hover{color:var(--g)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media(max-width:640px){nav .btn{display:none}}
+@media(max-width:420px){.brand b{font-size:20px}.brand svg{width:38px;height:27px}}
+
+/* apertura */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--g)}
+.hero .lead{margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:7px 16px 7px 8px;border-radius:999px;background:var(--sage);border:1px solid var(--sline);font-size:15.5px;color:var(--ink)}
+.pill svg{width:26px;height:26px;flex:none}
+.art{width:100%;max-width:620px;justify-self:center;display:block}
+@media(max-width:880px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{max-width:520px}}
+
+/* finalità */
+.fin{background:var(--deep);color:#ECEAE1}
+.fin h2{color:#fff}
+.fin .lead{color:#C9D4BC}
+.fl{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.fl li{background:rgba(255,255,255,.05);border:1px solid rgba(201,212,188,.22);border-radius:14px;padding:22px 18px 20px}
+.fl svg{width:58px;height:58px;display:block;margin-bottom:14px;color:var(--cream)}
+.fl b{display:block;font:600 22px/1.12 'Cormorant Garamond',serif;color:#fff;margin-bottom:6px}
+.fl span{font-size:15.5px;color:#C9CFBF}
+.src{margin:22px 0 0;font-size:14px;color:#A9B39C}
+@media(max-width:1100px){.fl{grid-template-columns:minmax(0,1fr);gap:12px}.fl li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center;padding:16px 18px}.fl svg{grid-row:span 2;margin:0;width:50px;height:50px}.fl b{margin:0}}
+
+/* contributo */
+.cont .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.cont .in{grid-template-columns:minmax(0,1fr)}}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0 16px}
+@media(max-width:520px){.prices{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.price.main{border:2px solid var(--g)}
+.price h3{font-size:24px}
+.price .eur{font:600 clamp(52px,6vw,72px)/1 'Cormorant Garamond',serif;color:var(--g);margin:14px 0 4px}
+.price .eur small{font-size:.45em;margin-left:4px}
+.price span{color:var(--mut);font-size:15.5px}
+.quota{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--sage);border:1px solid var(--sline);border-radius:16px;padding:16px 22px}
+.quota b{font:600 40px/1 'Cormorant Garamond',serif;color:var(--g);flex:none}
+.quota span{flex:1 1 260px;font-size:16px}
+.tot{font-size:15.5px;color:var(--mut);margin:14px 0 0}
+.inc{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
+.inc li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.inc li::before{content:"";flex:none;width:9px;height:9px;margin-top:10px;border-radius:50%;background:var(--g)}
+.fan{position:relative;aspect-ratio:1/1.02;width:100%;max-width:480px;justify-self:center}
+.fan img{position:absolute;width:52%;height:auto;aspect-ratio:1000/1415;border-radius:3px;box-shadow:0 22px 40px -20px rgba(20,30,10,.55),0 0 0 1px rgba(0,0,0,.06);background:#fff}
+.fan .a{left:2%;top:10%;transform:rotate(-9deg)}
+.fan .b{left:24%;top:3%;transform:rotate(-1deg);z-index:1}
+.fan .c{left:44%;top:12%;transform:rotate(8deg)}
+.fan .ph{position:absolute;right:0;bottom:0;width:31%;aspect-ratio:600/1298;border-radius:22px;background:#11140d;padding:2.2%;box-shadow:0 24px 40px -14px rgba(10,15,5,.6),inset 0 0 0 2px #3a4033;transform:rotate(4deg);z-index:2}
+.fan .ph img{position:static;width:100%;height:100%;border-radius:17px;box-shadow:none;transform:none;aspect-ratio:auto;object-fit:cover}
+.fan figcaption{position:absolute;left:0;right:36%;bottom:-6px;font-size:13.5px;color:var(--mut)}
+
+/* valutazione */
+.val{background:var(--sage)}
+.val .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+@media(max-width:760px){.val .top{grid-template-columns:minmax(0,1fr)}}
+.seal{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--g);border-radius:16px;padding:14px 20px;max-width:420px}
+.seal svg{width:54px;height:54px;flex:none;color:var(--g)}
+.seal b{display:block;font:600 22px/1.1 'Cormorant Garamond',serif;color:var(--g)}
+.seal span{font-size:15px;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{position:relative;padding-top:58px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--g);color:var(--g);display:grid;place-items:center;font:600 24px/1 'Cormorant Garamond',serif}
+.steps li.pay::before{background:var(--g);color:var(--bg)}
+.steps li::after{content:"";position:absolute;top:22px;left:56px;right:-10px;border-top:2px dotted var(--sline)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:600 23px/1.15 'Cormorant Garamond',serif;margin-bottom:6px}
+.steps span{font-size:15.5px;color:var(--mut)}
+.steps .tag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--g);color:var(--bg);font-size:13.5px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.steps li:nth-child(3)::after{display:none}}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:400px){.steps{grid-template-columns:minmax(0,1fr)}}
+.prev{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prev div{background:var(--card);border:1px solid var(--sline);border-radius:14px;padding:18px 20px}
+.prev b{display:block;font:600 21px/1.15 'Cormorant Garamond',serif;color:var(--g);margin-bottom:4px}
+.prev span{font-size:15.5px;color:var(--mut)}
+@media(max-width:760px){.prev{grid-template-columns:minmax(0,1fr)}}
+
+/* invito finale */
+.go .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.go .in{grid-template-columns:minmax(0,1fr)}}
+.forms{display:grid;gap:12px}
+.forms div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.forms svg{grid-row:span 2;width:54px;height:54px;color:var(--g)}
+.forms b{font:600 22px/1.15 'Cormorant Garamond',serif}
+.forms span{font-size:15.5px;color:var(--mut)}
+.need{list-style:none;padding:0;margin:18px 0 26px;display:flex;flex-wrap:wrap;gap:8px}
+.need li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px;background:var(--card)}
+.mail{font-size:15.5px;color:var(--mut);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
+footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="56 92 288 200">
+  <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 262C170 244 120 240 68 250L68 274C120 264 170 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C170 272 120 268 68 278M200 292C170 276 120 272 70 282" stroke-width="1"/>
+   <path d="M174 252C140 246 110 246 84 250M174 258C140 252 110 252 84 256M174 264C140 258 110 258 84 262M174 271C140 264 110 264 84 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262C230 244 280 240 332 250L332 274C280 264 230 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C230 272 280 268 332 278M200 292C230 276 280 272 330 282" stroke-width="1"/>
+   <path d="M226 252C260 246 290 246 316 250M226 258C260 252 290 252 316 256M226 264C260 258 290 258 316 262M226 271C260 264 290 264 316 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262L200 284" stroke-width="1.6"/>
+   <g transform="translate(95 96.2) scale(1.05)">
+    <path d="M66 156C76 124 89 84 100 54M134 156C124 124 111 84 100 54" stroke-width="7"/>
+    <path d="M80 121C91 113 109 113 120 121" stroke-width="5"/>
+    <path d="M100 54C92 50 84 52 75 57M100 54C108 50 116 52 125 57M97 63C88 66 80 69 71 71M103 63C112 66 120 69 129 71" stroke-width="2"/>
+   </g>
+  </g>
+  <g fill="currentColor" transform="translate(95 96.2) scale(1.05)">
+   <ellipse cx="100" cy="37" rx="5" ry="12"/>
+   <ellipse cx="85" cy="43" rx="4.5" ry="11" transform="rotate(-38 85 43)"/><ellipse cx="115" cy="43" rx="4.5" ry="11" transform="rotate(38 115 43)"/>
+   <ellipse cx="73" cy="55" rx="4" ry="10" transform="rotate(-62 73 55)"/><ellipse cx="127" cy="55" rx="4" ry="10" transform="rotate(62 127 55)"/>
+   <ellipse cx="66" cy="71" rx="3.6" ry="9" transform="rotate(-84 66 71)"/><ellipse cx="134" cy="71" rx="3.6" ry="9" transform="rotate(84 134 71)"/>
+   <circle cx="90" cy="61" r="3.6"/><circle cx="110" cy="61" r="3.6"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
+  <a class="back" href="index.html">&#8249; Torna al sito</a>
+  <a class="btn p" href="modulo.html">Compila la richiesta</a>
+ </div>
+</nav>
+
+<main>
+<section class="band hero">
+ <div class="in">
+  <div>
+   <p class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--g)"/><path d="M7.5 13.5l3.6 3.4 7.4-8" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Associazione senza scopo di lucro</p>
+   <h1>Historical Legacy è un'Associazione di Promozione Sociale, <em>senza finalità di lucro.</em></h1>
+   <p class="lead">Ricostruiamo le storie delle famiglie per custodirne la memoria. Il Libro di Famiglia e la vostra Famiglia nell'App sono attività dell'Associazione, sostenute da un contributo associativo che versate solo dopo che il Direttivo ha valutato la vostra richiesta.</p>
+   <div class="cta"><a class="btn p big" href="modulo.html">Compila la richiesta</a><a class="btn s big" href="#come">Come funziona</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 600 560" role="img" aria-label="Un registro d'archivio aperto, con fotografie di famiglia d'epoca, una lente d'ingrandimento e un ramo con le foglie">
+   <defs>
+    <radialGradient id="glow" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="var(--sage)"/><stop offset="1" stop-color="var(--bg)"/></radialGradient>
+    <linearGradient id="sep1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8BB8C"/><stop offset="1" stop-color="#9C7650"/></linearGradient>
+    <linearGradient id="sep2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDB38A"/><stop offset="1" stop-color="#86664A"/></linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#F4E6C8" stop-opacity=".55"/><stop offset=".6" stop-color="#F4E6C8" stop-opacity=".1"/><stop offset="1" stop-color="#3A2A1A" stop-opacity=".35"/></radialGradient>
+    <radialGradient id="lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#CFE0C2" stop-opacity=".25"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C27A"/><stop offset="1" stop-color="#9B7433"/></linearGradient>
+    <linearGradient id="pgL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EEE7D3"/></linearGradient>
+    <linearGradient id="pgR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E1CB"/><stop offset="1" stop-color="#F7F2E4"/></linearGradient>
+   </defs>
+   <circle cx="300" cy="270" r="262" fill="url(#glow)"/>
+   <circle cx="300" cy="270" r="262" fill="none" stroke="var(--sline)"/>
+   <circle cx="300" cy="270" r="212" fill="none" stroke="var(--sline)" stroke-dasharray="2 7"/>
+   <!-- ramo -->
+   <g>
+    <path d="M500 330C505 260 520 200 548 140C560 112 566 92 566 70" fill="none" stroke="#6B5236" stroke-width="7" stroke-linecap="round"/>
+    <path d="M520 230C498 205 478 196 452 194M538 170C560 158 578 140 586 118M512 270C540 262 560 248 574 226" fill="none" stroke="#6B5236" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#3E5630"><ellipse cx="452" cy="190" rx="19" ry="9" transform="rotate(-20 452 190)"/><ellipse cx="586" cy="112" rx="18" ry="8.5" transform="rotate(-62 586 112)"/><ellipse cx="566" cy="64" rx="17" ry="8" transform="rotate(-80 566 64)"/><ellipse cx="575" cy="222" rx="18" ry="8.5" transform="rotate(-35 575 222)"/></g>
+    <g fill="#6E8F52"><ellipse cx="478" cy="204" rx="16" ry="7.5" transform="rotate(25 478 204)"/><ellipse cx="560" cy="150" rx="16" ry="7.5" transform="rotate(-25 560 150)"/><ellipse cx="545" cy="98" rx="15" ry="7" transform="rotate(50 545 98)"/><ellipse cx="548" cy="250" rx="15" ry="7" transform="rotate(10 548 250)"/></g>
+    <g fill="#A3BF86"><ellipse cx="530" cy="195" rx="13" ry="6" transform="rotate(-50 530 195)"/><ellipse cx="510" cy="285" rx="13" ry="6" transform="rotate(30 510 285)"/></g>
+   </g>
+   <!-- ombra -->
+   <ellipse cx="300" cy="488" rx="262" ry="26" fill="#1D2A14" opacity=".16"/>
+   <!-- registro -->
+   <path d="M52 318Q176 298 300 330Q424 298 548 318L548 486Q424 466 300 496Q176 466 52 486Z" fill="#2C4021"/>
+   <path d="M60 314Q178 294 300 324L300 480Q178 452 60 474Z" fill="#E4DBC3"/>
+   <path d="M540 314Q422 294 300 324L300 480Q422 452 540 474Z" fill="#DCD2B8"/>
+   <path d="M66 306Q180 286 300 318L300 474Q180 446 66 466Z" fill="url(#pgL)"/>
+   <path d="M534 306Q420 286 300 318L300 474Q420 446 534 466Z" fill="url(#pgR)"/>
+   <path d="M300 318L300 474" stroke="#B9AE90" stroke-width="2"/>
+   <path d="M282 320Q292 322 300 318L300 474Q292 470 282 470Z" fill="#000" opacity=".06"/>
+   <!-- scrittura a mano -->
+   <g fill="none" stroke="#7A5A3A" stroke-width="1.6" stroke-linecap="round" opacity=".75">
+    <path d="M96 338q10-6 20 0t20 0t20 0t20 0t20 0M200 336q8-5 16 0t16 0t16 0t16 0"/>
+    <path d="M96 358q10-6 20 0t20 0t20 0t20 0M180 357q8-5 16 0t16 0t16 0t16 0t16 0t16 0"/>
+    <path d="M96 378q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0M220 377q8-5 16 0t16 0t16 0"/>
+    <path d="M96 398q10-6 20 0t20 0t20 0M164 398q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+    <path d="M96 418q8-5 16 0t16 0t16 0t16 0t16 0M188 418q8-5 16 0t16 0t16 0t16 0t16 0"/>
+    <path d="M96 438q10-6 20 0t20 0t20 0t20 0t20 0t20 0"/>
+   </g>
+   <path d="M94 452q24-10 44 2q14 8 30-6" fill="none" stroke="#5B3F25" stroke-width="2" stroke-linecap="round"/>
+   <!-- albero sulla pagina destra -->
+   <g stroke="#3E5630" stroke-width="1.6" fill="none">
+    <path d="M362 372V360H446V372M404 360V348M404 396V384M362 384V396H446V384"/>
+   </g>
+   <g fill="#FFFDF6" stroke="#3E5630" stroke-width="1.6">
+    <rect x="380" y="330" width="48" height="18" rx="3"/>
+    <rect x="340" y="372" width="44" height="12" rx="3"/><rect x="424" y="372" width="44" height="12" rx="3"/>
+    <rect x="336" y="396" width="52" height="16" rx="3" fill="#E4ECD9"/><rect x="420" y="396" width="52" height="16" rx="3"/>
+   </g>
+   <g fill="none" stroke="#7A5A3A" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="M330 432q8-4 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M330 450q8-4 16 0t16 0t16 0t16 0t16 0t16 0"/></g>
+   <!-- fotografie -->
+   <g transform="rotate(9 226 210)">
+    <rect x="160" y="116" width="134" height="168" rx="3" fill="#000" opacity=".14" transform="translate(6 8)"/>
+    <rect x="160" y="116" width="134" height="168" rx="3" fill="#FBF7EC"/>
+    <rect x="171" y="127" width="112" height="128" fill="url(#sep2)"/>
+    <rect x="171" y="127" width="112" height="128" fill="url(#vig)"/>
+    <g fill="#4E3A28">
+     <path d="M184 255C185 222 195 203 210 199C225 203 235 222 236 255Z"/><circle cx="210" cy="178" r="12"/><path d="M198 175c0-10 6-15 12-15s12 5 12 15c-3-5-7-7-12-7s-9 2-12 7Z" fill="#33261A"/>
+     <path d="M228 255C229 226 236 208 248 204C260 208 268 226 270 255Z" fill="#5C4632"/><circle cx="248" cy="185" r="11"/><path d="M236 186c-1-13 5-20 12-20s13 7 12 20c-2-6-6-10-12-10s-10 4-12 10Z" fill="#33261A"/><circle cx="248" cy="164" r="5" fill="#33261A"/>
+     <path d="M204 204l6 8 6-8" fill="none" stroke="#E9DCC2" stroke-width="2"/>
+    </g>
+    <path d="M180 270h50" stroke="#9C8668" stroke-width="1.5"/>
+   </g>
+   <g transform="rotate(-8 140 230)">
+    <rect x="70" y="150" width="140" height="176" rx="3" fill="#000" opacity=".16" transform="translate(6 9)"/>
+    <rect x="70" y="150" width="140" height="176" rx="3" fill="#FFFBF1"/>
+    <rect x="82" y="162" width="116" height="134" fill="url(#sep1)"/>
+    <rect x="82" y="162" width="116" height="134" fill="url(#vig)"/>
+    <g fill="#5A4330">
+     <path d="M100 296C102 256 118 238 140 233C162 238 178 256 180 296Z"/>
+     <path d="M133 222h14v14h-14Z"/>
+     <ellipse cx="140" cy="206" rx="15" ry="18"/>
+     <path d="M124 204c-1-17 7-26 16-26s17 9 16 26c-3-8-8-12-16-12s-13 4-16 12Z" fill="#3D2C1E"/>
+     <path d="M130 238l10 14 10-14" fill="none" stroke="#EFE3CB" stroke-width="2.4"/>
+    </g>
+    <path d="M90 312h60" stroke="#A8916F" stroke-width="1.5"/>
+   </g>
+   <!-- lente -->
+   <g>
+    <path d="M478 386L540 446" stroke="#000" stroke-opacity=".15" stroke-width="20" stroke-linecap="round" transform="translate(6 10)"/>
+    <path d="M476 384L536 442" stroke="#3B2A1C" stroke-width="18" stroke-linecap="round"/>
+    <path d="M478 382L532 434" stroke="#6B4E36" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="436" cy="340" r="60" fill="#000" opacity=".1" transform="translate(6 10)"/>
+    <circle cx="436" cy="340" r="58" fill="url(#lens)"/>
+    <circle cx="436" cy="340" r="58" fill="none" stroke="url(#brass)" stroke-width="11"/>
+    <path d="M398 318a42 42 0 0 1 30-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <!-- sigillo -->
+   <g transform="translate(268 488)">
+    <circle r="30" fill="#2C4021"/><circle r="24" fill="none" stroke="#A9C78F" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <svg x="-18" y="-13" width="36" height="25" style="color:#F1E3B8"><use href="#logo"/></svg>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="band fin" id="finalita" aria-labelledby="h-fin">
+ <div class="in">
+  <h2 id="h-fin">Le finalità dell'Associazione</h2>
+  <p class="lead" style="margin-top:16px">Historical Legacy persegue finalità civiche, solidaristiche e di utilità sociale: promuove la ricerca genealogica e la conservazione della memoria familiare come patrimonio culturale delle famiglie e della comunità.</p>
+  <ul class="fl">
+   <li><svg viewBox="0 0 58 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M29 52V30M29 38l-9-8M29 34l8-7"/><circle cx="29" cy="20" r="13"/><circle cx="18" cy="26" r="7"/><circle cx="40" cy="25" r="8"/><path d="M20 52h18"/></svg><b>La ricerca genealogica</b><span>Promuoviamo e sosteniamo la ricostruzione delle storie familiari.</span></li>
+   <li><svg viewBox="0 0 58 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14c8-3 15-3 21 2v34c-6-5-13-5-21-2Z"/><path d="M50 14c-8-3-15-3-21 2v34c6-5 13-5 21-2Z"/><path d="M38 9v14l4-3 4 3V10"/></svg><b>La memoria da tramandare</b><span>Tuteliamo la memoria familiare come patrimonio per le generazioni future.</span></li>
+   <li><svg viewBox="0 0 58 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="22" width="40" height="28" rx="2"/><path d="M6 14h46v8H6zM24 30h10"/><path d="M15 22l4-12h20l4 12"/></svg><b>Documenti e archivi</b><span>Raccogliamo, conserviamo e riordiniamo documenti storici familiari e d'archivio.</span></li>
+   <li><svg viewBox="0 0 58 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50h46M10 50V30l12-9 12 9v20M34 50V22l9-12 9 12v28"/><path d="M18 50v-9h8v9M43 22v5"/><path d="M43 5v5"/></svg><b>I luoghi delle storie</b><span>Valorizziamo case, borghi, chiese, cimiteri, luoghi di lavoro e di emigrazione.</span></li>
+   <li><svg viewBox="0 0 58 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M34 34l14 14"/><path d="M17 20h14M17 26h10"/></svg><b>Fonti e metodi</b><span>Diffondiamo la conoscenza delle fonti e dei metodi della ricerca storica.</span></li>
+  </ul>
+  <p class="src">Dallo Statuto dell'Associazione, articolo 4. L'Associazione è apartitica, aconfessionale e senza scopo di lucro, anche indiretto.</p>
+ </div>
+</section>
+
+<section class="band cont" id="contributo" aria-labelledby="h-cont">
+ <div class="in">
+  <div>
+   <h2 id="h-cont">Il contributo associativo</h2>
+   <p class="lead" style="margin-top:16px">La produzione del Libro di Famiglia e della vostra Famiglia nell'App si realizza a seguito del versamento di un contributo associativo.</p>
+   <div class="prices">
+    <div class="price main"><h3>Partiamo dalla ricerca</h3><div class="eur">69,00<small>€</small></div><span>Ricostruiamo noi l'albero della famiglia, dai documenti di casa e dagli archivi.</span></div>
+    <div class="price"><h3>Ci date il vostro file GED</h3><div class="eur">29,00<small>€</small></div><span>Avete già l'albero su MyHeritage, FamilySearch o in un altro programma: ci basta il file GED esportato.</span></div>
+   </div>
+   <div class="quota"><b>+ 15,00 €</b><span>Quota associativa per il primo anno: chi richiede il libro diventa socio dell'Associazione.</span></div>
+   <p class="tot">In tutto, il primo anno: 84,00 € partendo dalla ricerca, 44,00 € con il vostro file GED.</p>
+   <ul class="inc">
+    <li>Il Libro di Famiglia: racconto, schede, alberi, documenti d'archivio, fotografie e indici.</li>
+    <li>La vostra Famiglia nell'App per Android e iPhone, aperta da un codice riservato.</li>
+    <li>Le copie stampate e la loro spedizione, se le desiderate, si concordano a parte.</li>
+   </ul>
+  </div>
+  <figure class="fan" style="margin:0" aria-label="Pagine d'esempio di un Libro di Famiglia e un telefono con l'app">
+   <img class="a" src="esempi/libro_albero.jpg" alt="" width="1000" height="1415" loading="lazy">
+   <img class="b" src="esempi/libro_copertina.jpg" alt="" width="1000" height="1415" loading="lazy">
+   <img class="c" src="esempi/libro_documento.jpg" alt="" width="1000" height="1415" loading="lazy">
+   <div class="ph"><img src="esempi/app_home.jpg" alt="" width="600" height="1298" loading="lazy"></div>
+   <figcaption>Pagine e schermata d'esempio, con nomi e luoghi di fantasia.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band val" id="come" aria-labelledby="h-come">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h2 id="h-come">Prima la valutazione, poi il contributo</h2>
+    <p class="lead" style="margin:16px 0 0">Ogni richiesta viene esaminata dal Direttivo dell'Associazione. Vi chiediamo il contributo solo dopo avervi comunicato se la ricerca è fattibile e che cosa prevediamo di poter scoprire.</p>
+   </div>
+   <div class="seal"><svg viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="24"/><path d="M33 19.5a9 9 0 1 0 0 15M17 25h12M17 30h12"/><path d="M10 44L44 10" stroke-width="2.6"/></svg><div><b>Nessun versamento con la richiesta</b><span>Inviare la richiesta non vi impegna a nulla.</span></div></div>
+  </div>
+  <ol class="steps">
+   <li><b>Inviate la richiesta</b><span>Compilate online il modulo di richiesta e quello della privacy, stampateli, firmateli e caricateli con documenti e foto.</span></li>
+   <li><b>Il Direttivo valuta</b><span>Esaminiamo quello che ci avete mandato e gli archivi da cui partire.</span></li>
+   <li><b>Vi rispondiamo</b><span>Vi comunichiamo la fattibilità e la previsione di scoperta genealogica.</span></li>
+   <li class="pay"><b>Decidete voi</b><span>Se volete procedere, versate il contributo e la quota associativa.</span><span class="tag">Solo a questo punto</span></li>
+   <li><b>Ricerca e consegna</b><span>Il Libro di Famiglia e l'accesso alla vostra Famiglia nell'App.</span></li>
+  </ol>
+  <div class="prev">
+   <div><b>Fattibilità</b><span>Se negli archivi di stato civile e parrocchiali ci sono gli atti che servono per la vostra famiglia.</span></div>
+   <div><b>Previsione di scoperta</b><span>Quante generazioni e quali rami pensiamo di poter ricostruire, e fino a quale epoca.</span></div>
+   <div><b>Tempi</b><span>Quando potremo cominciare e, in linea di massima, quando consegnare.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band go" id="moduli" aria-labelledby="h-go">
+ <div class="in">
+  <div>
+   <h2 id="h-go">Compilate la richiesta</h2>
+   <p class="lead" style="margin:16px 0 0">Il modulo online vi guida in quattro passi. Alla fine potete stampare i moduli compilati, firmarli e caricarli insieme a documenti e fotografie: tutto arriva alla nostra casella di posta.</p>
+   <ul class="need" aria-label="Che cosa può servire">
+    <li>I nomi di genitori e nonni</li><li>Date e luoghi che ricordate</li><li>Il file GED, se l'avete</li><li>Documenti e fotografie</li>
+   </ul>
+   <div class="cta"><a class="btn p big" href="modulo.html">Compila la richiesta</a></div>
+   <p class="mail">Domande prima di cominciare? Scriveteci a <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a></p>
+  </div>
+  <div class="forms">
+   <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h24l10 10v42H16Z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/></svg><b>Modulo 1</b><span>Richiesta del Libro e della Famiglia nell'App</span></div>
+   <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v14c0 14-9 24-20 30C21 52 12 42 12 28V14Z"/><path d="M23 31l6 6 12-13"/></svg><b>Modulo 2</b><span>Informativa sulla privacy e consensi</span></div>
+   <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 42V10M20 22l12-12 12 12"/><path d="M10 40v14h44V40"/></svg><b>Firma e invio</b><span>Stampa, firma e caricamento, con documenti e foto</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <svg aria-hidden="true"><use href="#logo"/></svg>
+ Historical Legacy · Associazione di Promozione Sociale · <a href="index.html">Torna al sito</a>
+</footer>
+</body>
+</html>

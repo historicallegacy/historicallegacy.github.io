@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulo di richiesta</title>
+<meta name="claude:search" content="Modulo online di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app. In quattro passi si compilano la richiesta con i dati degli antenati e l'informativa privacy con i consensi, si stampano i moduli compilati per la firma e si caricano firmati insieme a documenti, fotografie e file GED, che arrivano per email all'associazione. Verde oliva e avorio, come un modulo cartaceo ben impaginato.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F5EF,#13160F);--ink:light-dark(#1D2119,#ECEAE1);--mut:light-dark(#5E6358,#A9AC9F);
+--card:light-dark(#fff,#1C2018);--line:light-dark(#DDDCCF,#343A2E);--g:light-dark(#3E5630,#A9C78F);
+--sage:light-dark(#E6EBDD,#1A2015);--sline:light-dark(#C9D4BC,#3A4632);--field:light-dark(#FDFDFA,#151912);
+--err:light-dark(#A3321F,#F0A08F);--ok:light-dark(#2F6B2A,#9ED394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Serif 4',Georgia,serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin:0 auto}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 'Source Serif 4',serif;text-decoration:none;border:2px solid var(--g);cursor:pointer;text-align:center}
+.btn.p{background:var(--g);color:var(--bg)}
+.btn.s{background:var(--card);color:var(--g)}
+.btn:disabled{opacity:.5;cursor:default}
+
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px 0;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g);margin-right:auto}
+.brand svg{width:46px;height:32px;flex:none}
+.brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
+nav .back{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}
+@media(max-width:420px){.brand b{font-size:20px}.brand svg{width:38px;height:27px}}
+
+header.top{background:var(--sage);border-bottom:1px solid var(--sline);padding-block:clamp(26px,4vw,48px) 0}
+header.top .lead{margin:12px 0 22px}
+.stepper{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--sage) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--sline)}
+.stepper ol{list-style:none;margin:0 auto;padding:10px 0;max-width:1000px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepper button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--sline);border-radius:12px;background:var(--card);color:var(--ink);font:15px/1.2 'Source Serif 4',serif;text-align:left;cursor:pointer}
+.stepper button i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--g);color:var(--g);font:600 18px/1 'Cormorant Garamond',serif;font-style:normal}
+.stepper button[aria-current=step]{border:2px solid var(--g);font-weight:600}
+.stepper button[aria-current=step] i,.stepper button.done i{background:var(--g);color:var(--bg)}
+@media(max-width:700px){.stepper button span{display:none}.stepper button{justify-content:center}.stepper .cur{display:block}}
+.stepper .cur{display:none;margin:0 auto;max-width:1000px;padding:0 0 8px;font-size:15px;color:var(--mut)}
+
+main{padding-block:28px 64px}
+.panel[hidden]{display:none}
+fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px clamp(16px,3vw,28px) 22px;margin:0 0 20px}
+legend{font:600 26px/1.1 'Cormorant Garamond',serif;padding:0 8px;margin-left:-8px;color:var(--g)}
+.hint{font-size:15px;color:var(--mut);margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid .w{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+label.f>span{color:var(--ink)}
+label.f>span em{color:var(--err);font-style:normal}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:16px/1.4 'Source Serif 4',serif}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--g);outline-offset:0;border-color:var(--g)}
+input:user-invalid,textarea:user-invalid{border-color:var(--err)}
+.ch{display:grid;gap:10px}
+.ch label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer;font-size:16px}
+.ch label:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--field))}
+.ch input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--g)}
+.ch b{font-weight:600}
+.ch small{display:block;color:var(--mut);font-size:14.5px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.row3,.row2{grid-template-columns:minmax(0,1fr)}}
+.eur{font:600 20px/1 'Cormorant Garamond',serif;color:var(--g);margin-left:auto;padding-left:10px;white-space:nowrap}
+.ch label.pr{align-items:center}
+@media(max-width:480px){.ch label.pr{flex-wrap:wrap}.eur{margin-left:34px;padding-left:0}}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.people{grid-template-columns:minmax(0,1fr)}}
+.pers{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--field)}
+.pers h4{margin:0 0 10px;font:600 20px/1.1 'Cormorant Garamond',serif;display:flex;gap:10px;align-items:baseline}
+.pers h4 i{font-style:normal;flex:none;min-width:30px;height:30px;border-radius:8px;background:var(--g);color:var(--bg);display:inline-grid;place-items:center;font:600 16px/1 'Source Serif 4',serif;padding:0 6px}
+.pers .grid{gap:8px 10px}
+.pers label.f{font-size:14.5px}
+.pers input[type=text]{min-height:44px}
+details.more{margin-top:16px;border:1px dashed var(--sline);border-radius:14px;padding:4px 14px}
+details.more summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--g)}
+details.more[open]{padding-bottom:14px}
+.num{font-size:15px;color:var(--mut);background:var(--sage);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.nav2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:8px}
+.info{background:var(--sage);border:1px solid var(--sline);border-radius:14px;padding:14px 18px;font-size:16px;margin:0 0 20px}
+.info b{color:var(--g)}
+.warn{background:color-mix(in srgb,var(--err) 10%,var(--card));border:1px solid color-mix(in srgb,var(--err) 45%,transparent);color:var(--ink);border-radius:14px;padding:14px 18px;margin:0 0 20px}
+.inf{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px;background:var(--field);font-size:15.5px}
+.inf h3{font-size:21px;margin:16px 0 6px;color:var(--g)}
+.inf ul{padding-left:20px;margin:0 0 10px}
+.cons{display:grid;gap:10px}
+.cons .c{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--field)}
+.cons .c p{margin:0 0 8px;font-size:16px}
+.cons .c div{display:flex;gap:10px;flex-wrap:wrap}
+.cons .c label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-size:15.5px}
+.cons .c label:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--card));font-weight:600}
+.cons input{width:20px;height:20px;accent-color:var(--g);margin:0}
+.todo{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px;counter-reset:t}
+.todo li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.todo li::before{counter-increment:t;content:counter(t);width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--bg);display:grid;place-items:center;font:600 20px/1 'Cormorant Garamond',serif}
+.drop{border:2px dashed var(--sline);border-radius:14px;padding:16px;background:var(--field);display:grid;gap:10px}
+.drop.over{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,var(--field))}
+.drop .pick{justify-self:start}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.files li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
+.files li span{flex:1;overflow-wrap:anywhere}
+.files li small{color:var(--mut);white-space:nowrap}
+.files button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:14px 'Source Serif 4',serif;cursor:pointer}
+.meter{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+.meter.over i{background:var(--err)}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.msg{font-size:16px;margin:12px 0 0}
+.msg.err{color:var(--err)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done-box{text-align:center;padding:30px 10px}
+.done-box svg{width:90px;height:90px;color:var(--g)}
+.done-box p{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
+#stampa{display:none}
+@media print{body>*:not(#stampa){display:none!important}#stampa{display:block!important}body{background:#fff}@page{size:A4;margin:12mm}}
+</style>
+<style id="doccss">
+.doc{font:10.5pt/1.4 'Source Serif 4',Georgia,serif;color:#111;background:#fff}
+.doc .mod+.mod{break-before:page}
+.doc .dh{display:flex;align-items:center;gap:12px;border-bottom:2px solid #3E5630;padding-bottom:8px;margin-bottom:10px}
+.doc .dh svg{width:54px;height:38px;color:#3E5630;flex:none}
+.doc .dh h1{font:600 19pt/1.05 'Cormorant Garamond',Georgia,serif;color:#1D2119;margin:0}
+.doc .dh p{margin:2px 0 0;font-size:9pt;color:#555}
+.doc h2{font:600 14pt/1.1 'Cormorant Garamond',Georgia,serif;color:#3E5630;margin:12px 0 5px;break-after:avoid}
+.doc p{margin:0 0 6px;max-width:none}
+.doc table{width:100%;border-collapse:collapse;margin:0 0 6px;break-inside:auto}
+.doc tr{break-inside:avoid}
+.doc th,.doc td{border:1px solid #9A9C90;padding:3px 6px;text-align:left;vertical-align:top;font-size:9.5pt}
+.doc th{background:#E6EBDD;font-weight:600}
+.doc td.k{width:32%;background:#F6F5EF}
+.doc .tall td{height:11mm}
+.doc .sign td{height:17mm}
+.doc .box{border:1px solid #9A9C90;background:#F6F5EF;padding:6px 8px;margin:6px 0;font-size:9.5pt}
+.doc .txt{white-space:pre-wrap;border:1px solid #9A9C90;padding:5px 7px;min-height:12mm;font-size:9.5pt}
+.doc ul{margin:0 0 6px;padding-left:18px}
+.doc .inf h3{font:600 12pt/1.1 'Cormorant Garamond',Georgia,serif;color:#3E5630;margin:8px 0 3px}
+.doc .inf{font-size:9.5pt}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="56 92 288 200">
+  <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 262C170 244 120 240 68 250L68 274C120 264 170 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C170 272 120 268 68 278M200 292C170 276 120 272 70 282" stroke-width="1"/>
+   <path d="M174 252C140 246 110 246 84 250M174 258C140 252 110 252 84 256M174 264C140 258 110 258 84 262M174 271C140 264 110 264 84 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262C230 244 280 240 332 250L332 274C280 264 230 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C230 272 280 268 332 278M200 292C230 276 280 272 330 282" stroke-width="1"/>
+   <path d="M226 252C260 246 290 246 316 250M226 258C260 252 290 252 316 256M226 264C260 258 290 258 316 262M226 271C260 264 290 264 316 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262L200 284" stroke-width="1.6"/>
+   <g transform="translate(95 96.2) scale(1.05)">
+    <path d="M66 156C76 124 89 84 100 54M134 156C124 124 111 84 100 54" stroke-width="7"/>
+    <path d="M80 121C91 113 109 113 120 121" stroke-width="5"/>
+    <path d="M100 54C92 50 84 52 75 57M100 54C108 50 116 52 125 57M97 63C88 66 80 69 71 71M103 63C112 66 120 69 129 71" stroke-width="2"/>
+   </g>
+  </g>
+  <g fill="currentColor" transform="translate(95 96.2) scale(1.05)">
+   <ellipse cx="100" cy="37" rx="5" ry="12"/>
+   <ellipse cx="85" cy="43" rx="4.5" ry="11" transform="rotate(-38 85 43)"/><ellipse cx="115" cy="43" rx="4.5" ry="11" transform="rotate(38 115 43)"/>
+   <ellipse cx="73" cy="55" rx="4" ry="10" transform="rotate(-62 73 55)"/><ellipse cx="127" cy="55" rx="4" ry="10" transform="rotate(62 127 55)"/>
+   <ellipse cx="66" cy="71" rx="3.6" ry="9" transform="rotate(-84 66 71)"/><ellipse cx="134" cy="71" rx="3.6" ry="9" transform="rotate(84 134 71)"/>
+   <circle cx="90" cy="61" r="3.6"/><circle cx="110" cy="61" r="3.6"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav class="band">
+ <div class="in">
+  <a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
+  <a class="back" href="richiedi.html">&#8249; Indietro</a>
+ </div>
+</nav>
+
+<header class="top band">
+ <div class="in">
+  <h1>Richiesta del Libro di Famiglia</h1>
+  <p class="lead">Compilate i due moduli, stampateli per la firma e caricateli insieme a documenti e fotografie. Nessun versamento ora: il contributo si versa solo dopo la valutazione del Direttivo. Quello che scrivete resta salvato su questo dispositivo finché non inviate la richiesta.</p>
+ </div>
+</header>
+<div class="stepper band">
+ <ol>
+  <li><button type="button" data-s="0"><i>1</i><span>La richiesta</span></button></li>
+  <li><button type="button" data-s="1"><i>2</i><span>Privacy e consensi</span></button></li>
+  <li><button type="button" data-s="2"><i>3</i><span>Stampa e firma</span></button></li>
+  <li><button type="button" data-s="3"><i>4</i><span>Carica e invia</span></button></li>
+ </ol>
+ <p class="cur" id="cur" aria-live="polite"></p>
+</div>
+
+<main class="band">
+<form class="in" id="f" novalidate autocomplete="on">
+<div class="hp" aria-hidden="true"><label>Sito web <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off"></label></div>
+
+<!-- PASSO 1 -->
+<section class="panel" id="p0" aria-labelledby="h0">
+ <h2 id="h0" style="margin-bottom:18px">Modulo 1 · La richiesta</h2>
+ <fieldset>
+  <legend>Chi fa la richiesta</legend>
+  <p class="hint">Useremo questi recapiti per rispondervi dopo la valutazione. I campi con <span style="color:var(--err)">*</span> sono obbligatori.</p>
+  <div class="grid">
+   <label class="f w"><span>Nome e cognome <em>*</em></span><input type="text" id="r_nome" autocomplete="name" required></label>
+   <label class="f"><span>Email <em>*</em></span><input type="email" id="r_email" autocomplete="email" required></label>
+   <label class="f"><span>Telefono <em>*</em></span><input type="tel" id="r_tel" autocomplete="tel" required></label>
+   <label class="f w"><span>Indirizzo</span><input type="text" id="r_ind" autocomplete="street-address"></label>
+   <label class="f"><span>CAP, comune e provincia</span><input type="text" id="r_cap" autocomplete="off"></label>
+   <label class="f"><span>Codice fiscale (per la ricevuta)</span><input type="text" id="r_cf" autocomplete="off" maxlength="16" style="text-transform:uppercase"></label>
+  </div>
+  <p class="hint" style="margin:16px 0 8px">Siete già soci dell'Associazione?</p>
+  <div class="row3 ch">
+   <label><input type="radio" name="r_socio" id="r_socio_si" value="Sì"><span>Sì</span></label>
+   <label><input type="radio" name="r_socio" id="r_socio_no" value="No" checked><span>No</span></label>
+   <label><input type="radio" name="r_socio" id="r_socio_info" value="Vorrei informazioni per associarmi"><span>Vorrei informazioni</span></label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Da dove partiamo</legend>
+  <p class="hint">Il Libro e la Famiglia nell'App si preparano a partire dall'albero: quello che costruiamo noi oppure il vostro file GED. Più la quota associativa di 15,00 € per il primo anno, da versare solo dopo la valutazione.</p>
+  <div class="ch">
+   <label class="pr"><input type="radio" name="partenza" id="pt_ricerca" value="Dalla ricerca: l'albero lo costruisce l'Associazione" required><span><b>Dalla ricerca</b><small>Ricostruiamo noi l'albero dai documenti di casa e dagli archivi.</small></span><span class="eur">69,00 €</span></label>
+   <label class="pr"><input type="radio" name="partenza" id="pt_ged" value="Dal file GED fornito dal richiedente" required><span><b>Dal vostro albero già pronto</b><small>Ci mandate il file GED, esportato da MyHeritage, FamilySearch o da un altro programma di genealogia.</small></span><span class="eur">29,00 €</span></label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Servizi richiesti</legend>
+  <div class="ch">
+   <label><input type="checkbox" id="s_albero"><span><b>Albero genealogico</b><small>Ricostruiamo le generazioni della famiglia da documenti di casa, archivi e ricordi.</small></span></label>
+   <label><input type="checkbox" id="s_pdf" checked><span><b>Libro di Famiglia in PDF</b><small>Racconto, schede, alberi, documenti d'archivio e indici, da sfogliare e condividere.</small></span></label>
+   <label><input type="checkbox" id="s_app" checked><span><b>La vostra Famiglia nell'App</b><small>L'app per Android e iPhone si scarica gratis; il codice della famiglia apre il vostro libro, protetto e cifrato.</small></span></label>
+   <label><input type="checkbox" id="s_stampa"><span><b>Libro di Famiglia stampato</b><small>Stampa e spedizione delle copie si concordano a parte.</small></span></label>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <label class="f"><span>Numero di copie stampate</span><input type="number" id="s_copie" min="0" max="99" inputmode="numeric"></label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Il libro</legend>
+  <div class="row3 ch">
+   <label><input type="radio" name="l_tipo" id="lt_persona" value="Una persona"><span>Racconta una persona</span></label>
+   <label><input type="radio" name="l_tipo" id="lt_coppia" value="Una coppia"><span>Racconta una coppia</span></label>
+   <label><input type="radio" name="l_tipo" id="lt_famiglia" value="Un'intera famiglia o un cognome"><span>Un'intera famiglia o un cognome</span></label>
+  </div>
+  <div class="grid" style="margin-top:14px">
+   <label class="f w"><span>Titolo desiderato (per esempio «Libro della Famiglia Rossi e Bianchi»)</span><input type="text" id="l_titolo" autocomplete="off"></label>
+   <label class="f"><span>Nomi da indicare come curatori («a cura di»)</span><input type="text" id="l_cura" autocomplete="off"></label>
+   <label class="f"><span>Occasione o data entro cui vi serve</span><input type="text" id="l_occ" autocomplete="off"></label>
+   <label class="f w"><span>Indirizzo di spedizione, se diverso da quello sopra</span><input type="text" id="l_sped" autocomplete="off"></label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>La persona principale e gli antenati</legend>
+  <p class="hint">Scrivete quello che sapete, anche se incompleto o incerto («nato verso il 1890, forse a Taranto»). Per le donne il cognome da nubile. Lasciate in bianco quello che non conoscete.</p>
+  <p class="num">Ogni persona ha un numero, come si usa in genealogia: il padre del n. X è il n. 2X, la madre il n. 2X + 1. Così il padre della persona principale è il 2 e la madre il 3; i genitori del 2 sono il 4 e il 5.</p>
+  <div class="people" id="pp1"></div>
+  <details class="more" id="d_bis"><summary>Aggiungi i bisnonni (n. 8–15)</summary><div class="people" id="pp2"></div></details>
+ </fieldset>
+
+ <fieldset>
+  <legend>Matrimoni, fratelli, figli e nipoti</legend>
+  <div class="grid">
+   <label class="f w"><span>Matrimoni conosciuti: la coppia (per esempio «4 e 5»), la data e il luogo, con la chiesa se la sapete</span><textarea id="x_matr"></textarea></label>
+   <label class="f w"><span>Fratelli e sorelle della persona principale, figli, nipoti e pronipoti, con i coniugi e le date che sapete</span><textarea id="x_disc"></textarea></label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Storie, aneddoti e ricordi</legend>
+  <label class="f"><span>Soprannomi, mestieri, case e luoghi, emigrazioni e ritorni, guerre, feste e tradizioni, ricette, detti, episodi curiosi o commoventi</span><textarea id="x_storie" style="min-height:170px"></textarea></label>
+ </fieldset>
+ <div class="nav2"><span></span><button type="button" class="btn p" data-go="1">Avanti: privacy e consensi &#8250;</button></div>
+</section>
+
+<!-- PASSO 2 -->
+<section class="panel" id="p1" aria-labelledby="h1" hidden>
+ <h2 id="h1" style="margin-bottom:18px">Modulo 2 · Informativa privacy e consensi</h2>
+ <fieldset>
+  <legend>Informativa</legend>
+  <p class="hint">Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Leggetela fino in fondo: la trovate anche nei moduli da stampare.</p>
+  <div class="inf" id="inf_box" tabindex="0" aria-label="Testo dell'informativa"></div>
+ </fieldset>
+ <fieldset>
+  <legend>I vostri consensi</legend>
+  <p class="hint">Scegliete per ogni voce. I consensi sono facoltativi e si possono revocare in ogni momento; senza il consenso a) non possiamo mettere nel libro e nell'app i vostri dati e le vostre foto.</p>
+  <div class="cons" id="cons"></div>
+  <div class="ch" style="margin-top:14px">
+   <label><input type="checkbox" id="p_letto" required><span><b>Ho letto l'informativa sulla privacy</b> <em style="color:var(--err);font-style:normal">*</em><small>Necessario per inviare la richiesta.</small></span></label>
+  </div>
+  <p class="info" style="margin:16px 0 0">I consensi dei <b>familiari viventi</b> che compariranno nel libro, e quelli per i <b>minori</b> (firmati da entrambi i genitori o dal tutore), si firmano a mano sul Modulo 2 stampato, nelle sezioni 8 e 9.</p>
+ </fieldset>
+ <div class="nav2"><button type="button" class="btn s" data-go="0">&#8249; Indietro</button><button type="button" class="btn p" data-go="2">Avanti: stampa e firma &#8250;</button></div>
+</section>
+
+<!-- PASSO 3 -->
+<section class="panel" id="p2" aria-labelledby="h2" hidden>
+ <h2 id="h2" style="margin-bottom:18px">Stampa e firma</h2>
+ <fieldset>
+  <legend>Come fare</legend>
+  <ol class="todo">
+   <li><span><b>Stampate i moduli compilati.</b> Il pulsante prepara il Modulo 1 e il Modulo 2 con i vostri dati. Nella finestra di stampa potete anche scegliere «Salva come PDF».</span></li>
+   <li><span><b>Firmate</b> il Modulo 1 (sezione 8) e il Modulo 2 (sezione 8). Fate firmare i familiari viventi che compariranno nel libro e, se ci sono minori, i genitori o il tutore (sezione 9).</span></li>
+   <li><span><b>Fotografate o scansionate</b> tutte le pagine firmate: le caricherete al passo successivo.</span></li>
+  </ol>
+  <div class="nav2" style="justify-content:flex-start"><button type="button" class="btn p" id="print">Stampa i moduli compilati</button></div>
+  <p class="hint" style="margin:14px 0 0">Non avete una stampante? Potete inviare la richiesta lo stesso, indicandolo al passo 4: firmerete i moduli dopo la valutazione del Direttivo.</p>
+ </fieldset>
+ <div class="nav2"><button type="button" class="btn s" data-go="1">&#8249; Indietro</button><button type="button" class="btn p" data-go="3">Avanti: carica e invia &#8250;</button></div>
+</section>
+
+<!-- PASSO 4 -->
+<section class="panel" id="p3" aria-labelledby="h3" hidden>
+ <h2 id="h3" style="margin-bottom:18px">Carica e invia</h2>
+ <p class="warn" id="noend" hidden>L'invio online non è ancora attivo. Potete compilare e stampare i moduli e mandarli, con documenti e foto, a <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a>.</p>
+ <fieldset>
+  <legend>Moduli firmati</legend>
+  <div class="drop" data-k="firmati">
+   <p class="hint" style="margin:0">Foto o scansioni delle pagine firmate del Modulo 1 e del Modulo 2 (PDF, JPG o PNG).</p>
+   <label class="btn s pick">Scegli i file<input type="file" id="up_firmati" multiple accept=".pdf,image/*"></label>
+   <ul class="files" id="l_firmati"></ul>
+  </div>
+  <div class="ch" style="margin-top:12px"><label><input type="checkbox" id="f_dopo"><span>Non riesco a stamparli ora: li firmerò e li invierò dopo la valutazione</span></label></div>
+ </fieldset>
+ <fieldset id="fs_ged" hidden>
+  <legend>File GED dell'albero</legend>
+  <div class="drop" data-k="ged">
+   <p class="hint" style="margin:0">Il file .ged esportato dal vostro programma di genealogia (su MyHeritage: Albero genealogico › Gestisci alberi › Esporta in GEDCOM).</p>
+   <label class="btn s pick">Scegli il file GED<input type="file" id="up_ged" accept=".ged,.GED,.gedcom"></label>
+   <ul class="files" id="l_ged"></ul>
+  </div>
+ </fieldset>
+ <fieldset>
+  <legend>Documenti e fotografie</legend>
+  <div class="drop" data-k="doc">
+   <p class="hint" style="margin:0">Ritratti e foto di gruppo, atti di nascita, matrimonio e morte, lettere, cartoline, diplomi, fogli matricolari, passaporti. Gli originali restano vostri.</p>
+   <label class="btn s pick">Scegli documenti e foto<input type="file" id="up_doc" multiple accept="image/*,.pdf,.doc,.docx,.odt,.rtf,.txt"></label>
+   <ul class="files" id="l_doc"></ul>
+  </div>
+  <div class="ch" style="margin-top:12px"><label><input type="checkbox" id="f_riduci" checked><span><b>Riduci le fotografie grandi</b><small>Le foto oltre 1,5 MB vengono portate a 3000 pixel sul lato lungo: bastano per il libro e ne entrano molte di più.</small></span></label></div>
+  <label class="f" style="margin-top:14px"><span>Chi compare nelle foto e a chi si riferiscono i documenti, con anno e luogo se li sapete</span><textarea id="f_desc"></textarea></label>
+ </fieldset>
+ <fieldset>
+  <legend>Invio</legend>
+  <p style="margin:0">Allegati: <b id="tot">0 MB</b> su 20 MB</p>
+  <div class="meter" id="meter"><i></i></div>
+  <p class="hint">Fino a 20 MB in tutto per ogni invio. Se avete più materiale, mandatecelo dopo la valutazione: vi diremo come.</p>
+  <div class="nav2"><button type="button" class="btn s" data-go="2">&#8249; Indietro</button><button type="button" class="btn p" id="send">Invia la richiesta</button></div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ </fieldset>
+</section>
+
+<section class="panel" id="p4" hidden>
+ <div class="done-box">
+  <svg viewBox="0 0 90 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="45" r="40"/><path d="M27 46l12 12 25-27"/></svg>
+  <h2 style="margin:14px 0 12px">Richiesta inviata</h2>
+  <p class="lead">Grazie. La vostra richiesta è arrivata all'Associazione. Il Direttivo la valuterà e vi scriverà all'indirizzo <b id="d_mail"></b> con la fattibilità e la previsione di scoperta genealogica. Fino ad allora non dovete versare nulla.</p>
+  <p><a class="btn s" href="index.html">Torna al sito</a></p>
+ </div>
+</section>
+</form>
+</main>
+
+<footer>Historical Legacy · Associazione di Promozione Sociale · <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a></footer>
+
+<template id="inf">
+<h3>1. Titolare del trattamento</h3>
+<p>Historical Legacy APS, con sede legale a Leporano (TA), email family.historicallegacy@gmail.com.</p>
+<h3>2. Quali dati trattiamo</h3>
+<ul>
+<li><b>Dati di chi fa la richiesta:</b> nome, recapiti, codice fiscale, dati per la ricevuta e la spedizione.</li>
+<li><b>Dati dei familiari, viventi e defunti:</b> nomi, date e luoghi di nascita, matrimonio e morte, parentele, mestieri, storie e ricordi.</li>
+<li><b>Fotografie e documenti di famiglia</b>, che possono mostrare il volto delle persone.</li>
+<li><b>Dati di categorie particolari</b> (art. 9 GDPR) che compaiono nei documenti storici, per esempio l'appartenenza religiosa negli atti parrocchiali o le cause di morte.</li>
+<li><b>Dati di minori</b>, solo con il consenso di chi esercita la responsabilità genitoriale (sezione 9).</li>
+</ul>
+<p>I dati delle persone defunte sono trattati nel rispetto dell'art. 2-terdecies del Codice privacy. I dati dei familiari viventi ci vengono dati da chi fa la richiesta: per questo chiediamo il loro consenso alla pubblicazione nel libro (sezione 8), e ciascuno di loro può chiederci in ogni momento di non comparire.</p>
+<h3>3. Perché trattiamo i dati e su quale base</h3>
+<ul>
+<li>Valutare la richiesta e realizzare i servizi richiesti (ricerca, albero, libro, libro nell'app): esecuzione del servizio richiesto (art. 6.1.b GDPR).</li>
+<li>Ricevute, contabilità, libro degli associati e altri obblighi di legge: obbligo di legge (art. 6.1.c GDPR).</li>
+<li>Pubblicare nel libro (PDF e stampato) e nell'app nomi, dati e fotografie di persone viventi: consenso (art. 6.1.a GDPR).</li>
+<li>Trattare i dati di categorie particolari presenti nei documenti: consenso esplicito (art. 9.2.a GDPR).</li>
+<li>Usare fotografie e documenti in mostre, pubblicazioni e altre attività culturali dell'Associazione: consenso (art. 6.1.a GDPR).</li>
+<li>Conservare copie digitali di foto e documenti nell'archivio dell'Associazione dopo la fine del servizio: consenso (art. 6.1.a GDPR).</li>
+<li>Inviare notizie sulle attività dell'Associazione: consenso (art. 6.1.a GDPR).</li>
+</ul>
+<p>I dati di chi fa la richiesta sono necessari per valutarla e rispondere: senza di essi non possiamo procedere. Gli altri consensi sono facoltativi e si possono revocare in ogni momento, senza conseguenze sul servizio già svolto.</p>
+<h3>4. Come trattiamo i dati</h3>
+<p>Con strumenti informatici e su carta, da parte dei volontari e collaboratori dell'Associazione incaricati e tenuti alla riservatezza. Il modulo online conserva una bozza solo nel browser di chi lo compila, finché la richiesta non è inviata; l'invio arriva per email alla casella dell'Associazione. Il libro in PDF è consegnato solo alla famiglia. Nell'app il libro è protetto e cifrato e si apre solo con il codice di accesso della famiglia. Gli originali dei documenti restano di proprietà della famiglia.</p>
+<h3>5. A chi possono essere comunicati</h3>
+<ul>
+<li>alla tipografia che stampa le copie del libro e al corriere che le consegna;</li>
+<li>ai fornitori di servizi informatici che usiamo per la posta, per questo modulo online, per l'archiviazione, per i programmi di genealogia e per la pubblicazione dell'app, nominati quando necessario responsabili del trattamento;</li>
+<li>al consulente contabile e alle autorità, se lo richiede la legge.</li>
+</ul>
+<p>Alcuni di questi fornitori possono trattare dati anche fuori dall'Unione europea: in quel caso il trasferimento avviene con le garanzie previste dagli articoli 44-49 del GDPR (per esempio una decisione di adeguatezza o clausole contrattuali tipo). I dati non sono diffusi al di fuori della famiglia senza il vostro consenso.</p>
+<h3>6. Per quanto tempo li conserviamo</h3>
+<ul>
+<li>Le richieste che non hanno seguito: per il tempo necessario a rispondere, poi le cancelliamo.</li>
+<li>I dati per ricevute e contabilità: per il tempo previsto dalla legge (di regola 10 anni).</li>
+<li>L'albero e il libro: finché la famiglia non ci chiede di cancellarli, così da poterli aggiornare in futuro.</li>
+<li>Le copie digitali conservate nell'archivio dell'Associazione: finché il consenso non viene revocato.</li>
+</ul>
+<h3>7. I vostri diritti</h3>
+<p>Potete chiedere in ogni momento di accedere ai vostri dati, correggerli, cancellarli, limitarne il trattamento, riceverli in un formato leggibile (portabilità) e opporvi al trattamento (artt. 15-22 GDPR), e revocare i consensi dati (art. 7.3 GDPR), scrivendo a family.historicallegacy@gmail.com. Potete inoltre presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+</template>
+
+<div id="stampa" class="doc" aria-hidden="true"></div>
+
+<script>
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyaWeCREZf9Oyoek1Od5p3SfWwM77fyj4w52jSc8gLSI_qNPIq2YEdxbfch8z-xlW6D/exec';
+const MAX=20*1024*1024, KEY='hl-richiesta-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MB=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
+
+/* persone: numerazione dei genealogisti */
+const P=[['1','Persona principale'],['C','Coniuge del n. 1'],['2','Padre'],['3','Madre'],['4','Nonno paterno'],['5','Nonna paterna'],['6','Nonno materno'],['7','Nonna materna']];
+for(let n=8;n<16;n++)P.push([String(n),n%2?`Bisnonna, madre del n. ${(n-1)/2}`:`Bisnonno, padre del n. ${n/2}`]);
+const PF=[['nome','Nome e cognome','w'],['nasc','Data di nascita',''],['luogo','Luogo di nascita',''],['morte','Data e luogo di morte',''],['note','Mestiere e note','']];
+const card=([n,r])=>`<div class="pers"><h4><i>${n}</i>${r}</h4><div class="grid">${PF.map(([k,l,w])=>`<label class="f ${w}"><span>${l}</span><input type="text" id="p${n}_${k}" autocomplete="off"></label>`).join('')}</div></div>`;
+$('pp1').innerHTML=P.slice(0,8).map(card).join('');
+$('pp2').innerHTML=P.slice(8).map(card).join('');
+
+/* consensi del Modulo 2, sezione 8 */
+const C=[['a','Pubblicazione nel libro (PDF e stampato) e nell\u2019app dei miei dati e delle mie fotografie'],
+ ['b','Trattamento dei dati di categorie particolari presenti nei documenti di famiglia (art. 9 GDPR)'],
+ ['c','Uso di fotografie e documenti che ho fornito in mostre, pubblicazioni e attività culturali dell\u2019Associazione'],
+ ['d','Conservazione delle copie digitali nell\u2019archivio dell\u2019Associazione dopo la fine del servizio'],
+ ['e','Ricevere notizie sulle attività dell\u2019Associazione']];
+$('cons').innerHTML=C.map(([k,t])=>`<div class="c" role="radiogroup" aria-label="${t}"><p><b>${k})</b> ${t}</p><div><label><input type="radio" name="c_${k}" id="c_${k}_si" value="si" required>Do il consenso</label><label><input type="radio" name="c_${k}" id="c_${k}_no" value="no" required>Nego il consenso</label></div></div>`).join('');
+$('inf_box').innerHTML=$('inf').innerHTML;
+
+const form=$('f');
+const val=id=>{const e=$(id);return e?(e.type==='checkbox'?e.checked:e.value.trim()):''};
+const radio=n=>form.querySelector(`input[name="${n}"]:checked`)?.value||'';
+
+/* bozza salvata nel browser (senza i file) */
+const fields=()=>[...form.querySelectorAll('input,textarea')].filter(e=>e.id&&e.type!=='file'&&e.id!=='sito_web');
+const save=()=>{try{const d={};fields().forEach(e=>d[e.id]=/checkbox|radio/.test(e.type)?e.checked:e.value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)fields().forEach(e=>{if(e.id in d){if(/checkbox|radio/.test(e.type))e.checked=!!d[e.id];else e.value=d[e.id]}});
+ if(d&&P.slice(8).some(([n])=>d[`p${n}_nome`]))$('d_bis').open=true}catch(e){}
+let tm;form.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,300)});form.addEventListener('change',save);
+
+/* passi */
+const names=['La richiesta','Privacy e consensi','Stampa e firma','Carica e invia'];
+const steps=[...document.querySelectorAll('.stepper button')];
+let cur=0;
+const ged=()=>$('pt_ged').checked;
+function go(n,scroll=true){
+ cur=n;document.querySelectorAll('.panel').forEach((p,i)=>p.hidden=i!==n);
+ steps.forEach((b,i)=>{b.toggleAttribute('aria-current',false);if(i===n)b.setAttribute('aria-current','step');b.classList.toggle('done',i<n)});
+ $('cur').textContent=n<4?`Passo ${n+1} di 4 · ${names[n]}`:'Richiesta inviata';
+ $('fs_ged').hidden=!ged();
+ if(scroll)scrollTo({top:document.querySelector('header.top').offsetHeight+document.querySelector('nav').offsetHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function check(n){
+ for(const e of $('p'+n).querySelectorAll('input,textarea')){if(!e.checkValidity()){go(n,false);e.reportValidity();e.focus();return false}}
+ return true;
+}
+steps.forEach((b,i)=>b.addEventListener('click',()=>{if(i>cur){for(let k=cur;k<i;k++)if(!check(k))return}go(i)}));
+form.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(n>cur&&!check(cur))return;go(n)}));
+form.addEventListener('submit',e=>e.preventDefault());
+$('s_copie').addEventListener('input',()=>{if(+$('s_copie').value>0)$('s_stampa').checked=true});
+form.addEventListener('change',e=>{if(e.target.name==='partenza')$('fs_ged').hidden=!ged()});
+
+/* moduli da stampare (e da allegare alla mail) */
+const B=b=>b?'\u2612':'\u2610';
+const kv=rows=>`<table>${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+const txt=id=>`<div class="txt">${esc(val(id))}</div>`;
+const sign=(h=['Luogo e data','Firma'])=>`<table class="sign"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr><tr>${h.map(()=>'<td></td>').join('')}</tr></table>`;
+const head=(t,s)=>`<div class="dh"><svg aria-hidden="true"><use href="#logo"/></svg><div><h1>${t}</h1><p>${s}</p></div></div>`;
+const oggi=()=>new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const files={firmati:[],ged:[],doc:[]};
+function doc(){
+ const persone=P.map(([n,r])=>`<tr><td>${n}</td><td>${r}</td>${PF.map(([k])=>`<td>${esc(val(`p${n}_${k}`))}</td>`).join('')}</tr>`).join('');
+ const m1=`<section class="mod">${head('Modulo 1 \u2013 Richiesta del Libro di Famiglia e dell\u2019App',`Historical Legacy APS \u00b7 compilato online il ${oggi()}`)}
+ <div class="box">Il contributo associativo è di 69,00 € (29,00 € se si fornisce il file GED), più la quota associativa di 15,00 € per il primo anno. Si versa solo dopo la prima valutazione del Direttivo e dopo che l\u2019Associazione ha comunicato al richiedente la fattibilità e la previsione di scoperta genealogica.</div>
+ <h2>1. Chi fa la richiesta</h2>${kv([['Nome e cognome',val('r_nome')],['Email',val('r_email')],['Telefono',val('r_tel')],['Indirizzo',val('r_ind')],['CAP, comune e provincia',val('r_cap')],['Codice fiscale',val('r_cf').toUpperCase()],['Socio dell\u2019Associazione?',radio('r_socio')]])}
+ <h2>2. Servizi richiesti e libro</h2>
+ <p>${B($('pt_ricerca').checked)} Dalla ricerca: l\u2019albero lo costruisce l\u2019Associazione (69,00 €) &nbsp; ${B(ged())} Dal file GED fornito dal richiedente (29,00 €)</p>
+ <p>${B(val('s_albero'))} Albero genealogico &nbsp; ${B(val('s_pdf'))} Libro di Famiglia in PDF &nbsp; ${B(val('s_app'))} Famiglia nell\u2019App &nbsp; ${B(val('s_stampa'))} Libro stampato, copie: ${esc(val('s_copie'))||'____'}</p>
+ ${kv([['Il libro racconta',radio('l_tipo')],['Titolo desiderato',val('l_titolo')],['Curatori («a cura di»)',val('l_cura')],['Occasione o data',val('l_occ')],['Indirizzo di spedizione',val('l_sped')]])}
+ <h2>3. La persona principale e gli antenati</h2>
+ <table><tr><th>N.</th><th>Parentela</th>${PF.map(([,l])=>`<th>${l}</th>`).join('')}</tr>${persone}</table>
+ <h2>4. Matrimoni conosciuti</h2>${txt('x_matr')}
+ <h2>5. Fratelli, figli e nipoti</h2>${txt('x_disc')}
+ <h2>6. Storie, aneddoti e ricordi di famiglia</h2>${txt('x_storie')}
+ <h2>7. Fotografie e documenti</h2>
+ <p>Inviati online: ${esc([...files.doc,...files.ged].map(f=>f.name).join(', '))||'nessuno per ora'}.</p>${txt('f_desc')}
+ <h2>8. Firma</h2>
+ <p>Chiedo all\u2019Associazione Historical Legacy APS di realizzare i servizi indicati e dichiaro che le informazioni fornite sono, per quanto mi risulta, corrette. Prendo atto che il contributo associativo e la quota si versano solo dopo la valutazione del Direttivo.</p>${sign(['Luogo e data','Firma del richiedente'])}</section>`;
+ const cons=C.map(([k,t])=>{const v=radio('c_'+k);return `<tr><td>${k}) ${t}</td><td>${B(v==='si')}</td><td>${B(v==='no')}</td></tr>`}).join('');
+ const blank=(n,c)=>Array(n).fill(`<tr>${'<td></td>'.repeat(c)}</tr>`).join('');
+ const m2=`<section class="mod">${head('Modulo 2 \u2013 Informativa privacy e consensi','Historical Legacy APS \u00b7 trattamento dei dati personali per il Libro di Famiglia e l\u2019App')}
+ <div class="box">Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003, come modificato dal D.Lgs. 101/2018). Va letta e firmata insieme al Modulo 1.</div>
+ <div class="inf">${$('inf').innerHTML}</div>
+ <h2>8. Consensi di chi fa la richiesta</h2>
+ <p>Io sottoscritto/a <b>${esc(val('r_nome'))||'____________________'}</b>, letta l\u2019informativa:</p>
+ <table><tr><th>Trattamento</th><th>Do il consenso</th><th>Nego il consenso</th></tr>${cons}</table>
+ <p>Dichiaro inoltre: di avere titolo a fornire i dati e le immagini dei familiari defunti, per ragioni familiari meritevoli di protezione (art. 2-terdecies del Codice privacy); di informare i familiari viventi i cui dati comunico e di far firmare loro la sezione qui sotto prima della pubblicazione.</p>${sign()}
+ <h2>Consenso dei familiari viventi maggiorenni che compariranno nel libro</h2>
+ <p>Ciascuno, letta l\u2019informativa, indica se acconsente alla pubblicazione nel libro e nell\u2019app dei propri dati (nome, date, luoghi, parentele) e delle proprie fotografie.</p>
+ <table class="tall"><tr><th>Nome e cognome</th><th>Dati: sì / no</th><th>Fotografie: sì / no</th><th>Data</th><th>Firma</th></tr>${Array(6).fill(`<tr><td></td><td>\u2610 sì \u2610 no</td><td>\u2610 sì \u2610 no</td><td></td><td></td></tr>`).join('')}</table>
+ <h2>9. Consenso per i minori</h2>
+ <p>Per i minori di 18 anni il consenso è dato da <b>entrambi i genitori</b> o dal <b>tutore legale</b>. Dei minori non pubblichiamo dati o immagini senza questo consenso; anche con il consenso possiamo limitare le informazioni pubblicate (per esempio solo nome e anno di nascita) per tutelarli.</p>
+ <table class="tall"><tr><th>Nome e cognome del minore</th><th>Data di nascita</th><th>Parentela con la persona principale</th></tr>${blank(3,3)}</table>
+ <p>I sottoscritti, genitori o tutore dei minori indicati sopra, letta l\u2019informativa:</p>
+ <table><tr><th>Trattamento</th><th>Do il consenso</th><th>Nego il consenso</th></tr>${['a) Pubblicazione nel libro (PDF e stampato) di nome, data e luogo di nascita e parentela del minore','b) Pubblicazione nel libro di fotografie del minore','c) Inserimento di dati e fotografie del minore nel libro dell\u2019app (protetto da codice di accesso)','d) Uso di fotografie del minore in mostre, pubblicazioni e attività culturali dell\u2019Associazione','e) Conservazione di dati e fotografie del minore nell\u2019archivio dell\u2019Associazione'].map(t=>`<tr><td>${t}</td><td>\u2610</td><td>\u2610</td></tr>`).join('')}</table>
+ <table class="sign"><tr><th></th><th>Nome e cognome</th><th>Documento d\u2019identità (tipo e numero)</th><th>Luogo e data</th><th>Firma</th></tr><tr><td>Genitore 1 o tutore</td><td></td><td></td><td></td><td></td></tr><tr><td>Genitore 2</td><td></td><td></td><td></td><td></td></tr></table>
+ <p>\u2610 Firma un solo genitore: dichiaro, consapevole delle responsabilità previste dall\u2019art. 76 del D.P.R. 445/2000 per le dichiarazioni false, di esercitare in via esclusiva la responsabilità genitoriale, oppure che l\u2019altro genitore è informato e d\u2019accordo con le scelte indicate.</p>
+ ${sign(['Minore che ha compiuto 14 anni: nome e cognome','Firma per presa visione'])}</section>`;
+ return m1+m2;
+}
+$('print').addEventListener('click',()=>{$('stampa').innerHTML=doc();print()});
+addEventListener('afterprint',()=>{$('stampa').innerHTML=''});
+
+/* caricamento dei file */
+const shrink=async f=>{
+ if(!$('f_riduci').checked||!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<1.5*1048576)return f;
+ try{const bm=await createImageBitmap(f),k=Math.min(1,3000/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+  if(!b||b.size>=f.size)return f;
+  return new File([b],f.name.replace(/\.(png|webp|jpe?g)$/i,'')+'.jpg',{type:'image/jpeg'});
+ }catch(e){return f}
+};
+const total=()=>Object.values(files).flat().reduce((s,f)=>s+f.size,0);
+function show(){
+ for(const k in files)$('l_'+k).innerHTML=files[k].map((f,i)=>`<li><span>${esc(f.name)}</span><small>${MB(f.size)}</small><button type="button" data-k="${k}" data-i="${i}">Rimuovi</button></li>`).join('');
+ const t=total();$('tot').textContent=MB(t);$('meter').querySelector('i').style.width=Math.min(100,t/MAX*100)+'%';$('meter').classList.toggle('over',t>MAX);
+}
+async function add(k,list){
+ $('msg').className='msg';$('msg').textContent='Preparazione dei file\u2026';
+ for(const f of list){const g=await shrink(f);if(k==='ged')files.ged=[g];else files[k].push(g)}
+ $('msg').textContent=total()>MAX?'Gli allegati superano i 20 MB: togliete qualche file.':'';if(total()>MAX)$('msg').className='msg err';
+ show();
+}
+for(const k in files){
+ const inp=$('up_'+k),dz=inp.closest('.drop');
+ inp.addEventListener('change',()=>{add(k,[...inp.files]);inp.value=''});
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+ dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');add(k,[...e.dataTransfer.files])});
+}
+form.addEventListener('click',e=>{const b=e.target.closest('.files button');if(b){files[b.dataset.k].splice(+b.dataset.i,1);show()}});
+
+/* invio */
+const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(r.error);r.readAsDataURL(f)});
+function sezioni(){
+ const s=(t,r)=>({titolo:t,righe:r.filter(([,v])=>v)});
+ const servizi=[['s_albero','Albero genealogico'],['s_pdf','Libro di Famiglia in PDF'],['s_app','Famiglia nell\u2019App'],['s_stampa','Libro stampato']].filter(([i])=>val(i)).map(([,t])=>t).join(', ');
+ return [
+  s('Servizi richiesti',[['Da dove partiamo',radio('partenza')],['Contributo previsto',ged()?'29,00 € + quota associativa 15,00 €':'69,00 € + quota associativa 15,00 €'],['Servizi',servizi],['Copie stampate',val('s_copie')],['Socio',radio('r_socio')]]),
+  s('Il libro',[['Racconta',radio('l_tipo')],['Titolo',val('l_titolo')],['Curatori',val('l_cura')],['Occasione o data',val('l_occ')],['Indirizzo di spedizione',val('l_sped')],['Codice fiscale',val('r_cf').toUpperCase()]]),
+  s('Persone',P.map(([n,r])=>[`${n}. ${r}`,PF.map(([k,l])=>{const v=val(`p${n}_${k}`);return v?(k==='nome'?v:`${l.toLowerCase()}: ${v}`):''}).filter(Boolean).join(' · ')])),
+  s('Racconti e famiglia',[['Matrimoni',val('x_matr')],['Fratelli, figli e nipoti',val('x_disc')],['Storie e ricordi',val('x_storie')],['Foto e documenti',val('f_desc')]]),
+  s('Privacy',[['Informativa letta',val('p_letto')?'Sì':'No'],...C.map(([k,t])=>[`${k}) ${t}`,radio('c_'+k)==='si'?'Consenso dato':'Consenso negato'])]),
+  s('Moduli firmati',[['Stato',files.firmati.length?`${files.firmati.length} file allegati`:(val('f_dopo')?'Li firmerà e invierà dopo la valutazione':'')]])
+ ];
+}
+function standalone(){
+ return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Richiesta ${esc(val('r_nome'))}</title><style>body{margin:0 auto;max-width:190mm;padding:10mm}${$('doccss').textContent}</style></head><body><div class="doc">${document.querySelector('svg').outerHTML}${doc()}</div></body></html>`;
+}
+const msg=(t,err)=>{$('msg').textContent=t;$('msg').className='msg'+(err?' err':'')};
+$('noend').hidden=!!ENDPOINT;
+$('send').addEventListener('click',async()=>{
+ for(let n=0;n<3;n++)if(!check(n))return;
+ if(ged()&&!files.ged.length){msg('Avete scelto di partire dal vostro file GED: caricatelo qui sopra.',1);$('up_ged').closest('.drop').scrollIntoView({block:'center'});return}
+ if(!files.firmati.length&&!val('f_dopo')){msg('Caricate i moduli firmati, oppure spuntate «li firmerò e li invierò dopo la valutazione».',1);$('up_firmati').closest('.drop').scrollIntoView({block:'center'});return}
+ if(total()>MAX){msg('Gli allegati superano i 20 MB: togliete qualche file.',1);return}
+ if(!ENDPOINT){msg('L\u2019invio online non è ancora attivo: mandate i moduli a family.historicallegacy@gmail.com.',1);return}
+ const btn=$('send');btn.disabled=true;msg('Preparazione degli allegati\u2026');
+ try{
+  const all=[];
+  for(const [k,cat] of [['firmati','Moduli firmati'],['ged','File GED'],['doc','Documenti e foto']])for(const f of files[k])all.push({categoria:cat,nome:f.name,tipo:f.type||'application/octet-stream',dati:await b64(f)});
+  const nome=val('r_nome');
+  const body=JSON.stringify({v:1,sito_web:val('sito_web'),
+   richiedente:{nome,email:val('r_email'),telefono:val('r_tel'),indirizzo:[val('r_ind'),val('r_cap')].filter(Boolean).join(', ')},
+   sezioni:sezioni(),
+   modulo:{nome:`Moduli compilati - ${nome.replace(/[\\/:*?"<>|]/g,'')}.html`,html:standalone()},
+   files:all});
+  msg(`Invio in corso (${MB(body.length)}): non chiudete la pagina, può volerci qualche minuto\u2026`);
+  /* richiesta «semplice» (testo, senza controllo dell'avanzamento): Apps Script non risponde alle richieste preliminari OPTIONS */
+  const res=await new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',ENDPOINT);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+   x.onload=()=>{try{ok(JSON.parse(x.responseText))}catch(e){ko(new Error('risposta non valida'))}};x.onerror=()=>ko(new Error('rete'));x.send(body)});
+  if(!res.ok)throw new Error(res.errore||'errore');
+  try{localStorage.removeItem(KEY)}catch(e){}
+  $('d_mail').textContent=val('r_email');
+  form.reset();for(const k in files)files[k]=[];show();msg('');go(4);
+ }catch(e){msg(`L\u2019invio non è riuscito (${e.message}). Riprovate tra poco, oppure scriveteci a family.historicallegacy@gmail.com.`,1)}
+ finally{btn.disabled=false}
+});
+go(0,false);show();
+}
+</script>
+</body>
+</html>
