@@ -12,6 +12,15 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 export { auth, ATTIVO };
+// App web di Google Apps Script (invio_richieste/Codice.gs): email delle richieste e avvisi di cambio stato
+export const INVIO = 'https://script.google.com/macros/s/AKfycbyaWeCREZf9Oyoek1Od5p3SfWwM77fyj4w52jSc8gLSI_qNPIq2YEdxbfch8z-xlW6D/exec';
+/* chiede allo script di avvisare per email chi ha fatto la richiesta (lo script controlla che io sia del Direttivo) */
+export async function avvisaRichiedente(id) {
+  const r = await fetch(INVIO, { method: 'POST', body: JSON.stringify({ tipo: 'stato', codice: id, idToken: await auth.currentUser.getIdToken() }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.errore || 'errore');
+  return j.a;
+}
 export const db = app ? getFirestore(app) : null;
 if (LOCALE && db) connectFirestoreEmulator(db, '127.0.0.1', 8080);
 

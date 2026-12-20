@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Richieste per il Direttivo</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Pagina riservata al Direttivo di Historical Legacy per gestire le richieste di Libro di Famiglia. Dopo l'accesso, un membro del Direttivo vede tutte le richieste con contatti, dati e allegati, le filtra per stato o cerca per nome, e ne aggiorna l'andamento con una nota per il richiedente. Elenco a schede in verde oliva e avorio.">
+<meta name="claude:search" content="Pagina riservata al Direttivo di Historical Legacy per gestire le richieste di Libro di Famiglia. Dopo l'accesso, un membro del Direttivo vede tutte le richieste con contatti, dati e allegati, le filtra per stato o cerca per nome, e ne aggiorna l'andamento con una nota per il richiedente, che può essere avvisato per email. Elenco a schede in verde oliva e avorio.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -67,6 +67,8 @@ main{padding-block:24px 64px}
 .act textarea{min-height:100px;resize:vertical}
 .act button{min-height:46px;padding:0 20px;border:2px solid var(--g);border-radius:999px;background:var(--g);color:var(--bg);font:600 15.5px 'Source Serif 4',serif;cursor:pointer}
 .act button:disabled{opacity:.5}
+.act label.ck{flex-direction:row;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.act label.ck input{width:20px;height:20px;accent-color:var(--g);margin:0}
 .act .m{font-size:15px;margin:10px 0 0}
 .act .m.e{color:var(--err)}
 .ev{list-style:none;margin:0 0 10px;padding:0}
@@ -126,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <footer>Historical Legacy · pagina riservata al Direttivo</footer>
 
 <script type="module">
-import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,eDirettivo,appenaEntrato,tutteRichieste,cambiaStato,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,eDirettivo,appenaEntrato,tutteRichieste,cambiaStato,avvisaRichiedente,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
 {
 const $=id=>document.getElementById(id);
 const B=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
@@ -151,7 +153,8 @@ function riga(r){
  </div>
  <form class="act"><h4>Aggiorna l'andamento</h4>
   <label>Nuovo stato<select name="s">${TUTTI.map(s=>`<option value="${s.k}"${s.k===r.stato?' selected':''}>${s.t}</option>`).join('')}</select></label>
-  <label>Nota per il richiedente (la vede nella sua area personale)<textarea name="n" maxlength="2000"></textarea></label>
+  <label>Nota per il richiedente (la vede nella sua area personale e nell\u2019email)<textarea name="n" maxlength="2000"></textarea></label>
+  <label class="ck"><input type="checkbox" name="mail" checked> Avvisa il richiedente per email</label>
   <button>Salva</button><p class="m" role="status" aria-live="polite"></p>
   <h4 style="margin-top:16px">Andamento</h4><ul class="ev">${ev}</ul>
  </form></div></details>`;
@@ -176,8 +179,14 @@ $('lista').addEventListener('submit',async e=>{
  const s=f.s.value,n=f.n.value.trim(),r=elenco.find(x=>x.id===id);
  if(s===r.stato&&!n){m.textContent='Scegliete un nuovo stato o scrivete una nota.';m.className='m e';return}
  b.disabled=true;m.className='m';m.textContent='Salvataggio\u2026';
- try{await cambiaStato(id,s,n,io.email);await carica();const d=document.querySelector(`.req[data-id="${CSS.escape(id)}"]`);if(d){d.open=true;d.querySelector('.m').textContent='Salvato: il richiedente lo vede nella sua area personale.'}}
- catch(x){m.className='m e';m.textContent='Non salvato ('+(x.code||x.message)+').';b.disabled=false}
+ const avvisa=f.mail.checked;
+ try{await cambiaStato(id,s,n,io.email)}
+ catch(x){m.className='m e';m.textContent='Non salvato ('+(x.code||x.message)+').';b.disabled=false;return}
+ let esito='Salvato: il richiedente lo vede nella sua area personale.',err=false;
+ if(avvisa){m.textContent='Salvato. Invio dell\u2019email al richiedente\u2026';
+  try{const a=await avvisaRichiedente(id);esito=`Salvato e avvisato per email (${a}).`}
+  catch(x){esito=`Salvato, ma l\u2019email al richiedente non è partita (${x.message}). Potete scrivergli dal suo indirizzo qui a fianco.`;err=true}}
+ await carica();const d=document.querySelector(`.req[data-id="${CSS.escape(id)}"]`);if(d){d.open=true;const mm=d.querySelector('.m');mm.textContent=esito;mm.className='m'+(err?' e':'')}
 });
 if(!ATTIVO){$('gate').hidden=false;riquadroAccesso($('gate'),'Richieste per il Direttivo','')}
 else quandoCambia(async u=>{
