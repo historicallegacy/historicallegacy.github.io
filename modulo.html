@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <div id="stampa" class="doc" aria-hidden="true"></div>
 
 <script type="module">
-import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,creaRichiesta,segnaInvio} from './hl-firebase.js';
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,creaRichiesta,segnaInvio,appenaEntrato} from './hl-firebase.js';
 {
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyaWeCREZf9Oyoek1Od5p3SfWwM77fyj4w52jSc8gLSI_qNPIq2YEdxbfch8z-xlW6D/exec';
 const MAX=20*1024*1024, KEY='hl-richiesta-v1';
@@ -664,7 +664,7 @@ else quandoCambia(u=>{
  if(!u){$('ubar').innerHTML='';mostra(false);riquadroAccesso($('gate'),'Accedete per fare la richiesta','Con un account potete ritrovare la richiesta e seguirne l\u2019andamento nella vostra area personale.');return}
  barraUtente($('ubar'),u,'<a href="area.html">Area personale</a>');
  if(!u.emailVerified){mostra(false);riquadroConferma($('gate'),u,v=>{utente=v;compila(v);mostra(true);go(0,false)});return}
- compila(u);mostra(true);if(!$('p4').hidden)return;go(cur,false);
+ appenaEntrato();compila(u);mostra(true);if(!$('p4').hidden)return;go(cur,false);
 });
 }
 </script>

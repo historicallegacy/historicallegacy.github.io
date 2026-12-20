@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <footer>Historical Legacy · Associazione di Promozione Sociale · <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a></footer>
 
 <script type="module">
-import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,mieRichieste,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,mieRichieste,appenaEntrato,eDirettivo,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
 {
 const $=id=>document.getElementById(id);
 const B=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
@@ -156,6 +156,11 @@ function scheda(r){
   <details><summary>Allegati inviati (${(r.allegati||[]).length})</summary>${all?`<table class="kv">${all}</table>`:'<p>Nessun allegato.</p>'}</details>
  </article>`;
 }
+/* chi del Direttivo entra da qui (pulsante «Accedi») va subito alla pagina delle richieste; dal menù delle iniziali l'area resta raggiungibile */
+async function entra(u){
+ if(appenaEntrato()&&await eDirettivo(u)){$('stato').textContent='Apertura della pagina del Direttivo\u2026';location.replace('direttivo.html');return}
+ carica(u);
+}
 async function carica(u){
  $('stato').textContent='Caricamento delle richieste\u2026';$('nuova').hidden=false;
  try{
@@ -169,8 +174,8 @@ else quandoCambia(u=>{
  $('lista').innerHTML='';$('nuova').hidden=true;
  if(!u){$('ubar').innerHTML='';$('stato').textContent='';$('gate').hidden=false;riquadroAccesso($('gate'),'Accedete alla vostra area','Entrate con Google oppure con email e password per vedere le vostre richieste.');return}
  barraUtente($('ubar'),u);
- if(!u.emailVerified){$('stato').textContent='';$('gate').hidden=false;riquadroConferma($('gate'),u,v=>{$('gate').hidden=true;carica(v)});return}
- $('gate').hidden=true;carica(u);
+ if(!u.emailVerified){$('stato').textContent='';$('gate').hidden=false;riquadroConferma($('gate'),u,v=>{$('gate').hidden=true;entra(v)});return}
+ $('gate').hidden=true;entra(u);
 });
 }
 </script>

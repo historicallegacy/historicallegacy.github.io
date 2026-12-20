@@ -81,6 +81,15 @@ const ERR = {
 const errore = e => ERR[e?.code] || 'Qualcosa non ha funzionato (' + (e?.code || e?.message || e) + ').';
 
 export const esci = () => signOut(auth);
+
+/* «Appena entrato»: segnato prima di ogni accesso dal riquadro (Firebase avvisa la pagina prima che l'accesso finisca),
+   tolto se l'accesso non riesce. Le pagine lo leggono una volta sola, per esempio per portare il Direttivo alla sua pagina. */
+const ORA = 'hl-accesso-ora';
+const segna = v => { try { v ? sessionStorage.setItem(ORA, String(Date.now())) : sessionStorage.removeItem(ORA); } catch (e) { } };
+export function appenaEntrato() {
+  let t = 0; try { t = +sessionStorage.getItem(ORA) || 0; sessionStorage.removeItem(ORA); } catch (e) { }
+  return t > 0 && Date.now() - t < 10 * 60 * 1000;
+}
 export const quandoCambia = f => auth ? onAuthStateChanged(auth, f) : f(null);
 
 const CSS = `
@@ -135,9 +144,10 @@ export function riquadroAccesso(el, titolo, testo) {
     el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { modo = b.dataset.m; draw(); });
     el.querySelector('#acc_google').onclick = async () => {
       m('');
+      segna(1);
       try { await signInWithPopup(auth, new GoogleAuthProvider()); }
       catch (e) {
-        m(errore(e), 1);
+        segna(0); m(errore(e), 1);
       }
     };
     const reset = el.querySelector('#acc_reset');
@@ -152,13 +162,14 @@ export function riquadroAccesso(el, titolo, testo) {
       const f = ev.target; if (!f.reportValidity()) return;
       const email = f.querySelector('#acc_email').value.trim(), pw = f.querySelector('#acc_pw').value;
       const btn = f.querySelector('#acc_go'); btn.disabled = true; m('');
+      segna(1);
       try {
         if (modo === 'crea') {
           const c = await createUserWithEmailAndPassword(auth, email, pw);
           await updateProfile(c.user, { displayName: f.querySelector('#acc_nome').value.trim() });
           await sendEmailVerification(c.user);
         } else await signInWithEmailAndPassword(auth, email, pw);
-      } catch (e) { m(errore(e), 1); btn.disabled = false; }
+      } catch (e) { segna(0); m(errore(e), 1); btn.disabled = false; }
     };
   };
   draw();
@@ -173,7 +184,7 @@ export function riquadroConferma(el, u, pronto) {
   el.querySelector('#cf').onsubmit = async ev => {
     ev.preventDefault();
     await u.reload();
-    if (auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true); pronto(auth.currentUser); }
+    if (auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true); segna(1); pronto(auth.currentUser); }
     else m('L\u2019email non risulta ancora confermata. Aprite il link nel messaggio e riprovate.', 1);
   };
   el.querySelector('#cf_re').onclick = async () => { try { await sendEmailVerification(u); m('Messaggio rimandato.'); } catch (e) { m(errore(e), 1); } };

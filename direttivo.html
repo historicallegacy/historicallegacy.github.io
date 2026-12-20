@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <footer>Historical Legacy · pagina riservata al Direttivo</footer>
 
 <script type="module">
-import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,eDirettivo,tutteRichieste,cambiaStato,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,eDirettivo,appenaEntrato,tutteRichieste,cambiaStato,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
 {
 const $=id=>document.getElementById(id);
 const B=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
@@ -186,7 +186,7 @@ else quandoCambia(async u=>{
  barraUtente($('ubar'),u);
  if(!u.emailVerified){riquadroConferma($('gate'),u,()=>location.reload());return}
  if(!await eDirettivo(u)){$('gate').innerHTML=`<div class="no"><h3>Accesso non consentito</h3><p>L\u2019account ${esc(u.email)} non è nell\u2019elenco del Direttivo. Se ne fate parte, chiedete di essere aggiunti (istruzioni in FIREBASE.md) oppure uscite e entrate con l\u2019account giusto.</p><p><a href="area.html">Vai alla vostra area personale</a></p></div>`;return}
- $('gate').hidden=true;$('app').hidden=false;carica();
+ appenaEntrato();$('gate').hidden=true;$('app').hidden=false;carica();
 });
 }
 </script>
