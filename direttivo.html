@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richieste per il Direttivo</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Pagina riservata al Direttivo di Historical Legacy per gestire le richieste di Libro di Famiglia. Dopo l'accesso, un membro del Direttivo vede tutte le richieste con contatti, dati e allegati, le filtra per stato o cerca per nome, e ne aggiorna l'andamento con una nota per il richiedente. Elenco a schede in verde oliva e avorio.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F5EF,#13160F);--ink:light-dark(#1D2119,#ECEAE1);--mut:light-dark(#5E6358,#A9AC9F);
+--card:light-dark(#fff,#1C2018);--line:light-dark(#DDDCCF,#343A2E);--g:light-dark(#3E5630,#A9C78F);
+--sage:light-dark(#E6EBDD,#1A2015);--sline:light-dark(#C9D4BC,#3A4632);--field:light-dark(#FDFDFA,#151912);
+--err:light-dark(#A3321F,#F0A08F);--warn:light-dark(#8A5A12,#E7C27D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Serif 4',Georgia,serif;overflow-x:clip}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:70ch}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+nav{border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px 0;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g);margin-right:auto}
+.brand svg{width:46px;height:32px;flex:none}
+.brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:420px){.brand b{font-size:20px}.brand svg{width:38px;height:27px}}
+header.top{background:var(--deep,#2C4021);color:#ECEAE1;padding-block:clamp(24px,4vw,40px)}
+header.top p{color:#C9D4BC;margin:8px 0 0}
+header.top .utente{color:#C9D4BC}
+header.top .utente b{color:#fff}
+header.top .utente a,header.top .utente button{color:#E6EBDD}
+main{padding-block:24px 64px}
+#stato{color:var(--mut);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:15px 'Source Serif 4',serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--bg);font-weight:600}
+.chips i{font-style:normal;opacity:.75;margin-left:4px}
+#cerca{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:16px 'Source Serif 4',serif}
+.req{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px}
+.req>summary{list-style:none;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 18px;cursor:pointer;min-height:56px}
+.req>summary::-webkit-details-marker{display:none}
+.req>summary b{font-size:17px}
+.req>summary small{display:block;color:var(--mut);font-size:14.5px}
+.cod{font:600 15px ui-monospace,Consolas,monospace;color:var(--g)}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--sage);border:1px solid var(--sline);font-size:14.5px;white-space:nowrap}
+.badge.ricevuta{background:var(--g);color:var(--bg);border-color:var(--g)}
+.badge.off{color:var(--mut)}
+@media(max-width:600px){.req>summary{grid-template-columns:minmax(0,1fr) auto}.req>summary .cod{grid-column:1/-1}}
+.body{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}}
+.kv{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 10px}
+.kv caption{text-align:left;font:600 18px 'Cormorant Garamond',serif;color:var(--g);padding:8px 0 4px}
+.kv td{border-top:1px solid var(--line);padding:5px 8px 5px 0;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.kv td:first-child{width:34%;color:var(--mut)}
+.act{background:var(--sage);border:1px solid var(--sline);border-radius:14px;padding:16px;align-self:start}
+.act h4,.body h4{font:600 20px/1.1 'Cormorant Garamond',serif;margin:0 0 10px;color:var(--g)}
+.act label{display:flex;flex-direction:column;gap:5px;font-size:15px;margin-bottom:10px}
+.act select,.act textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:16px 'Source Serif 4',serif}
+.act textarea{min-height:100px;resize:vertical}
+.act button{min-height:46px;padding:0 20px;border:2px solid var(--g);border-radius:999px;background:var(--g);color:var(--bg);font:600 15.5px 'Source Serif 4',serif;cursor:pointer}
+.act button:disabled{opacity:.5}
+.act .m{font-size:15px;margin:10px 0 0}
+.act .m.e{color:var(--err)}
+.ev{list-style:none;margin:0 0 10px;padding:0}
+.ev li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.ev time{color:var(--mut);margin-right:8px}
+.ev .n{display:block;white-space:pre-wrap;color:var(--mut)}
+.warn{border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--card));border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 10px}
+.no{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="56 92 288 200">
+  <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 262C170 244 120 240 68 250L68 274C120 264 170 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C170 272 120 268 68 278M200 292C170 276 120 272 70 282" stroke-width="1"/>
+   <path d="M200 262C230 244 280 240 332 250L332 274C280 264 230 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C230 272 280 268 332 278M200 292C230 276 280 272 330 282" stroke-width="1"/>
+   <path d="M200 262L200 284" stroke-width="1.6"/>
+   <g transform="translate(95 96.2) scale(1.05)">
+    <path d="M66 156C76 124 89 84 100 54M134 156C124 124 111 84 100 54" stroke-width="7"/>
+    <path d="M80 121C91 113 109 113 120 121" stroke-width="5"/>
+    <path d="M100 54C92 50 84 52 75 57M100 54C108 50 116 52 125 57M97 63C88 66 80 69 71 71M103 63C112 66 120 69 129 71" stroke-width="2"/>
+   </g>
+  </g>
+  <g fill="currentColor" transform="translate(95 96.2) scale(1.05)">
+   <ellipse cx="100" cy="37" rx="5" ry="12"/>
+   <ellipse cx="85" cy="43" rx="4.5" ry="11" transform="rotate(-38 85 43)"/><ellipse cx="115" cy="43" rx="4.5" ry="11" transform="rotate(38 115 43)"/>
+   <ellipse cx="73" cy="55" rx="4" ry="10" transform="rotate(-62 73 55)"/><ellipse cx="127" cy="55" rx="4" ry="10" transform="rotate(62 127 55)"/>
+   <circle cx="90" cy="61" r="3.6"/><circle cx="110" cy="61" r="3.6"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav class="band">
+ <div class="in"><a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a></div>
+</nav>
+<header class="top band">
+ <div class="in">
+  <h1>Richieste per il Direttivo</h1>
+  <p>Valutate le richieste e aggiornatene l'andamento: chi ha fatto la richiesta vede lo stato e la nota nella sua area personale.</p>
+  <div class="utente" id="ubar" style="margin-top:12px"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in">
+  <div id="gate" hidden></div>
+  <div id="app" hidden>
+   <div class="tools"><div class="chips" id="chips" role="group" aria-label="Filtra per stato"></div><input type="search" id="cerca" placeholder="Cerca per nome, email o numero" aria-label="Cerca tra le richieste"></div>
+   <p id="stato" role="status" aria-live="polite"></p>
+   <div id="lista"></div>
+  </div>
+ </div>
+</main>
+<footer>Historical Legacy · pagina riservata al Direttivo</footer>
+
+<script type="module">
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,eDirettivo,tutteRichieste,cambiaStato,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
+{
+const $=id=>document.getElementById(id);
+const B=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
+const TUTTI=STATI.concat(CHIUSI);
+let elenco=[],filtro='aperte',io=null;
+const aperta=r=>!CHIUSI.some(s=>s.k===r.stato)&&r.stato!=='consegnato';
+
+function chips(){
+ const n=k=>elenco.filter(r=>k==='tutte'||(k==='aperte'?aperta(r):r.stato===k)).length;
+ $('chips').innerHTML=[['aperte','Da seguire'],...TUTTI.map(s=>[s.k,s.t]),['tutte','Tutte']].filter(([k])=>['aperte','tutte'].includes(k)||n(k)).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===filtro}">${t}<i>${n(k)}</i></button>`).join('');
+}
+function riga(r){
+ const st=stato(r.stato),sezioni=(r.sezioni||[]).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
+ const all=(r.allegati||[]).map(a=>`<tr><td>${esc(a.categoria)}</td><td>${esc(a.nome)} (${B(a.byte||0)})</td></tr>`).join('');
+ const ev=[...(r.eventi||[])].reverse().map(e=>`<li><time>${data(e.data)}</time>${esc(stato(e.stato).t)}${e.da?` · ${esc(e.da)}`:''}${e.nota?`<span class="n">${esc(e.nota)}</span>`:''}</li>`).join('');
+ return `<details class="req" data-id="${esc(r.id)}"><summary><span class="cod">${esc(codice(r.id))}</span><span><b>${esc(r.nome)}</b><small>${data(r.creata)} · ${esc(r.partenza||'')}</small></span><span class="badge ${esc(r.stato)}${CHIUSI.some(s=>s.k===r.stato)?' off':''}">${esc(st.t)}</span></summary>
+ <div class="body"><div>
+  ${r.invio==='in corso'?'<p class="warn">L\u2019email con gli allegati di questa richiesta non risulta partita: controllate la casella o contattate il richiedente.</p>':''}
+  <table class="kv"><caption>Contatti</caption><tr><td>Nome</td><td>${esc(r.nome)}</td></tr><tr><td>Email</td><td><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Richiesta n. '+codice(r.id)+' - Historical Legacy')}">${esc(r.email)}</a></td></tr><tr><td>Telefono</td><td>${r.telefono?`<a href="tel:${esc(r.telefono.replace(/[^+\d]/g,''))}">${esc(r.telefono)}</a>`:''}</td></tr><tr><td>Contributo</td><td>${esc(r.contributo||'')}</td></tr></table>
+  ${sezioni}
+  ${all?`<table class="kv"><caption>Allegati (arrivati per email)</caption>${all}</table>`:''}
+ </div>
+ <form class="act"><h4>Aggiorna l'andamento</h4>
+  <label>Nuovo stato<select name="s">${TUTTI.map(s=>`<option value="${s.k}"${s.k===r.stato?' selected':''}>${s.t}</option>`).join('')}</select></label>
+  <label>Nota per il richiedente (la vede nella sua area personale)<textarea name="n" maxlength="2000"></textarea></label>
+  <button>Salva</button><p class="m" role="status" aria-live="polite"></p>
+  <h4 style="margin-top:16px">Andamento</h4><ul class="ev">${ev}</ul>
+ </form></div></details>`;
+}
+function disegna(){
+ chips();
+ const q=$('cerca').value.trim().toLowerCase();
+ const l=elenco.filter(r=>filtro==='tutte'||(filtro==='aperte'?aperta(r):r.stato===filtro)).filter(r=>!q||[r.nome,r.email,codice(r.id)].join(' ').toLowerCase().includes(q));
+ const open=[...document.querySelectorAll('.req[open]')].map(d=>d.dataset.id);
+ $('stato').textContent=`${l.length} ${l.length===1?'richiesta':'richieste'} su ${elenco.length}.`;
+ $('lista').innerHTML=l.map(riga).join('');
+ open.forEach(id=>{const d=document.querySelector(`.req[data-id="${CSS.escape(id)}"]`);if(d)d.open=true});
+}
+async function carica(){
+ $('stato').textContent='Caricamento\u2026';
+ try{elenco=await tutteRichieste();disegna()}catch(e){$('stato').textContent='Non riesco a leggere le richieste ('+(e.code||e.message)+').'}
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.k;disegna()}});
+$('cerca').addEventListener('input',disegna);
+$('lista').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,id=f.closest('.req').dataset.id,b=f.querySelector('button'),m=f.querySelector('.m');
+ const s=f.s.value,n=f.n.value.trim(),r=elenco.find(x=>x.id===id);
+ if(s===r.stato&&!n){m.textContent='Scegliete un nuovo stato o scrivete una nota.';m.className='m e';return}
+ b.disabled=true;m.className='m';m.textContent='Salvataggio\u2026';
+ try{await cambiaStato(id,s,n,io.email);await carica();const d=document.querySelector(`.req[data-id="${CSS.escape(id)}"]`);if(d){d.open=true;d.querySelector('.m').textContent='Salvato: il richiedente lo vede nella sua area personale.'}}
+ catch(x){m.className='m e';m.textContent='Non salvato ('+(x.code||x.message)+').';b.disabled=false}
+});
+if(!ATTIVO){$('gate').hidden=false;riquadroAccesso($('gate'),'Richieste per il Direttivo','')}
+else quandoCambia(async u=>{
+ io=u;$('app').hidden=true;$('gate').hidden=false;
+ if(!u){$('ubar').innerHTML='';riquadroAccesso($('gate'),'Accesso del Direttivo','Entrate con l\u2019account registrato nell\u2019elenco del Direttivo.');return}
+ barraUtente($('ubar'),u);
+ if(!u.emailVerified){riquadroConferma($('gate'),u,()=>location.reload());return}
+ if(!await eDirettivo(u)){$('gate').innerHTML=`<div class="no"><h3>Accesso non consentito</h3><p>L\u2019account ${esc(u.email)} non è nell\u2019elenco del Direttivo. Se ne fate parte, chiedete di essere aggiunti (istruzioni in FIREBASE.md) oppure uscite e entrate con l\u2019account giusto.</p><p><a href="area.html">Vai alla vostra area personale</a></p></div>`;return}
+ $('gate').hidden=true;$('app').hidden=false;carica();
+});
+}
+</script>
+</body>
+</html>

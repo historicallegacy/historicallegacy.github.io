@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Richiedi il Libro di Famiglia</title>
-<meta name="claude:search" content="Pagina di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app. Spiega che Historical Legacy è un'associazione di promozione sociale senza scopo di lucro, le sue finalità, il contributo associativo e la quota del primo anno, e che si versa solo dopo la valutazione del Direttivo. Un pulsante apre i moduli di richiesta e privacy da compilare, stampare, firmare e caricare. Illustrazione di un registro d'archivio con fotografie antiche e lente, in verde oliva e avorio.">
+<meta name="claude:search" content="Pagina di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app. Spiega che Historical Legacy è un'associazione di promozione sociale senza scopo di lucro, le sue finalità, il contributo associativo e la quota del primo anno, e che si versa solo dopo la valutazione del Direttivo. Un pulsante apre, dopo l'accesso, i moduli di richiesta e privacy da compilare, stampare, firmare e caricare; l'area personale mostra l'andamento delle richieste. Illustrazione di un registro d'archivio con fotografie antiche e lente, in verde oliva e avorio.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -40,6 +40,7 @@ nav .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-
 .brand svg{width:46px;height:32px;flex:none}
 .brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
 nav .back{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}
+@media(max-width:520px){nav .back:first-of-type{display:none}}
 nav .back:hover{color:var(--g)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
 @media(max-width:640px){nav .btn{display:none}}
@@ -166,6 +167,7 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  <div class="in">
   <a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
   <a class="back" href="index.html">&#8249; Torna al sito</a>
+  <a class="back" href="area.html">Area personale</a>
   <a class="btn p" href="modulo.html">Compila la richiesta</a>
  </div>
 </nav>
@@ -347,11 +349,11 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  <div class="in">
   <div>
    <h2 id="h-go">Compilate la richiesta</h2>
-   <p class="lead" style="margin:16px 0 0">Il modulo online vi guida in quattro passi. Alla fine potete stampare i moduli compilati, firmarli e caricarli insieme a documenti e fotografie: tutto arriva alla nostra casella di posta.</p>
+   <p class="lead" style="margin:16px 0 0">Entrate con Google oppure con email e password: il modulo online vi guida in quattro passi. Alla fine stampate i moduli compilati, li firmate e li caricate insieme a documenti e fotografie. Nella vostra <a href="area.html">area personale</a> seguite poi l'andamento della richiesta, dalla valutazione alla consegna.</p>
    <ul class="need" aria-label="Che cosa può servire">
     <li>I nomi di genitori e nonni</li><li>Date e luoghi che ricordate</li><li>Il file GED, se l'avete</li><li>Documenti e fotografie</li>
    </ul>
-   <div class="cta"><a class="btn p big" href="modulo.html">Compila la richiesta</a></div>
+   <div class="cta"><a class="btn p big" href="modulo.html">Compila la richiesta</a><a class="btn s big" href="area.html">Area personale</a></div>
    <p class="mail">Domande prima di cominciare? Scriveteci a <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a></p>
   </div>
   <div class="forms">

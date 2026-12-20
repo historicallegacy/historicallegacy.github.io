@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area personale</title>
+<meta name="claude:search" content="Area personale di Historical Legacy, aperta con email e password o con Google. Elenca le richieste di Libro di Famiglia inviate dal richiedente, con lo stato attuale, una linea dei passi dalla richiesta ricevuta alla consegna, le note del Direttivo, i dati e gli allegati inviati. Verde oliva e avorio, come un fascicolo d'archivio.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F5EF,#13160F);--ink:light-dark(#1D2119,#ECEAE1);--mut:light-dark(#5E6358,#A9AC9F);
+--card:light-dark(#fff,#1C2018);--line:light-dark(#DDDCCF,#343A2E);--g:light-dark(#3E5630,#A9C78F);
+--sage:light-dark(#E6EBDD,#1A2015);--sline:light-dark(#C9D4BC,#3A4632);--field:light-dark(#FDFDFA,#151912);
+--err:light-dark(#A3321F,#F0A08F);--warn:light-dark(#8A5A12,#E7C27D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Serif 4',Georgia,serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:28px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 'Source Serif 4',serif;text-decoration:none;border:2px solid var(--g);cursor:pointer}
+.btn.p{background:var(--g);color:var(--bg)}
+.btn.s{background:var(--card);color:var(--g)}
+nav{border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px 0;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g);margin-right:auto}
+.brand svg{width:46px;height:32px;flex:none}
+.brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
+nav .back{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}
+@media(max-width:420px){.brand b{font-size:20px}.brand svg{width:38px;height:27px}}
+header.top{background:var(--sage);border-bottom:1px solid var(--sline);padding-block:clamp(26px,4vw,44px)}
+header.top .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+header.top p{color:var(--mut);margin:10px 0 0}
+main{padding-block:28px 64px}
+.utente{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:var(--mut);margin-top:14px}
+#stato{font-size:16px;color:var(--mut)}
+.req{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:0 0 22px}
+.req>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:start;margin-bottom:18px}
+.req>header p{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.badge{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.badge.chiusa{background:var(--mut)}
+.track{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.track li{position:relative;padding-top:36px;font-size:14px;line-height:1.25;color:var(--mut);text-align:center}
+.track li::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;border:2px solid var(--sline);background:var(--card);z-index:1}
+.track li::after{content:"";position:absolute;top:16px;left:-50%;width:100%;border-top:3px solid var(--sline)}
+.track li:first-child::after{display:none}
+.track li.ok{color:var(--ink)}
+.track li.ok::before{background:var(--g);border-color:var(--g)}
+.track li.ok::after{border-color:var(--g)}
+.track li.now{color:var(--ink);font-weight:600}
+.track li.now::before{width:30px;height:30px;top:2px;border:3px solid var(--g);background:var(--card);box-shadow:0 0 0 5px color-mix(in srgb,var(--g) 18%,transparent)}
+.req.chiusa .track{opacity:.45}
+@media(max-width:640px){.track{grid-template-columns:minmax(0,1fr);gap:0}.track li{text-align:left;padding:6px 0 10px 40px}.track li::before{left:12px;top:6px}.track li.now::before{left:12px;top:2px}.track li::after{left:12px;top:-14px;width:0;height:26px;border-top:0;border-left:3px solid var(--sline)}.track li.ok::after{border-color:var(--g)}}
+.now-box{background:var(--sage);border:1px solid var(--sline);border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.now-box b{color:var(--g)}
+.warn{border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--card));border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:16px}
+.req h4{font:600 21px/1.1 'Cormorant Garamond',serif;margin:18px 0 8px;color:var(--g)}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ev li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.ev time{color:var(--mut);font-size:15px}
+.ev .n{grid-column:2;white-space:pre-wrap;background:var(--field);border-left:3px solid var(--g);padding:6px 10px;border-radius:0 8px 8px 0}
+@media(max-width:520px){.ev li{grid-template-columns:minmax(0,1fr)}.ev .n{grid-column:1}}
+details{margin-top:12px;border-top:1px solid var(--line)}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--g)}
+.kv{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}
+.kv caption{text-align:left;font:600 18px 'Cormorant Garamond',serif;padding:8px 0 4px}
+.kv td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.kv td:first-child{width:34%;color:var(--mut)}
+.empty{text-align:center;background:var(--card);border:1px dashed var(--sline);border-radius:18px;padding:40px 20px}
+.empty svg{width:80px;height:80px;color:var(--g)}
+.empty p{margin:12px auto 20px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="56 92 288 200">
+  <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 262C170 244 120 240 68 250L68 274C120 264 170 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C170 272 120 268 68 278M200 292C170 276 120 272 70 282" stroke-width="1"/>
+   <path d="M174 252C140 246 110 246 84 250M174 258C140 252 110 252 84 256M174 264C140 258 110 258 84 262M174 271C140 264 110 264 84 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262C230 244 280 240 332 250L332 274C280 264 230 268 200 284" stroke-width="2.4"/>
+   <path d="M200 288C230 272 280 268 332 278M200 292C230 276 280 272 330 282" stroke-width="1"/>
+   <path d="M226 252C260 246 290 246 316 250M226 258C260 252 290 252 316 256M226 264C260 258 290 258 316 262M226 271C260 264 290 264 316 268" stroke-width=".8" opacity=".6"/>
+   <path d="M200 262L200 284" stroke-width="1.6"/>
+   <g transform="translate(95 96.2) scale(1.05)">
+    <path d="M66 156C76 124 89 84 100 54M134 156C124 124 111 84 100 54" stroke-width="7"/>
+    <path d="M80 121C91 113 109 113 120 121" stroke-width="5"/>
+    <path d="M100 54C92 50 84 52 75 57M100 54C108 50 116 52 125 57M97 63C88 66 80 69 71 71M103 63C112 66 120 69 129 71" stroke-width="2"/>
+   </g>
+  </g>
+  <g fill="currentColor" transform="translate(95 96.2) scale(1.05)">
+   <ellipse cx="100" cy="37" rx="5" ry="12"/>
+   <ellipse cx="85" cy="43" rx="4.5" ry="11" transform="rotate(-38 85 43)"/><ellipse cx="115" cy="43" rx="4.5" ry="11" transform="rotate(38 115 43)"/>
+   <ellipse cx="73" cy="55" rx="4" ry="10" transform="rotate(-62 73 55)"/><ellipse cx="127" cy="55" rx="4" ry="10" transform="rotate(62 127 55)"/>
+   <ellipse cx="66" cy="71" rx="3.6" ry="9" transform="rotate(-84 66 71)"/><ellipse cx="134" cy="71" rx="3.6" ry="9" transform="rotate(84 134 71)"/>
+   <circle cx="90" cy="61" r="3.6"/><circle cx="110" cy="61" r="3.6"/>
+  </g>
+ </symbol>
+</svg>
+
+<nav class="band">
+ <div class="in">
+  <a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
+  <a class="back" href="richiedi.html">&#8249; Richiedi il libro</a>
+ </div>
+</nav>
+
+<header class="top band">
+ <div class="in">
+  <div class="row">
+   <div><h1>La vostra area personale</h1><p>Le richieste che avete inviato e il loro andamento, passo dopo passo.</p></div>
+   <a class="btn p" href="modulo.html" id="nuova" hidden>Nuova richiesta</a>
+  </div>
+  <div class="utente" id="ubar"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in">
+  <p id="stato" role="status" aria-live="polite">Caricamento&#8230;</p>
+  <div id="gate" hidden></div>
+  <div id="lista"></div>
+ </div>
+</main>
+
+<footer>Historical Legacy · Associazione di Promozione Sociale · <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a></footer>
+
+<script type="module">
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,mieRichieste,STATI,CHIUSI,stato,esc,data,codice} from './hl-firebase.js';
+{
+const $=id=>document.getElementById(id);
+const B=n=>n<102400?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB';
+
+function scheda(r){
+ const chiusa=CHIUSI.some(s=>s.k===r.stato), i=STATI.findIndex(s=>s.k===r.stato), st=stato(r.stato);
+ const track=STATI.map((s,k)=>`<li class="${!chiusa&&k<i?'ok':''}${!chiusa&&k===i?' ok now':''}"${!chiusa&&k===i?' aria-current="step"':''}>${s.t}</li>`).join('');
+ const ev=[...(r.eventi||[])].reverse().map(e=>`<li><time>${data(e.data)}</time><span>${esc(stato(e.stato).t)}</span>${e.nota?`<span class="n">${esc(e.nota)}</span>`:''}</li>`).join('');
+ const dati=(r.sezioni||[]).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
+ const all=(r.allegati||[]).map(a=>`<tr><td>${esc(a.categoria)}</td><td>${esc(a.nome)} (${B(a.byte||0)})</td></tr>`).join('');
+ return `<article class="req${chiusa?' chiusa':''}" aria-labelledby="h-${esc(r.id)}">
+  <header><div><h3 id="h-${esc(r.id)}">Richiesta n. ${esc(codice(r.id))}</h3><p>Inviata il ${data(r.creata)} · ${esc(r.partenza||'')}${r.contributo?' · contributo '+esc(r.contributo):''}</p></div><span class="badge${chiusa?' chiusa':''}">${esc(st.t)}</span></header>
+  <ol class="track" aria-label="Andamento della richiesta">${track}</ol>
+  <p class="now-box"><b>${esc(st.t)}.</b> ${esc(st.d)}${r.stato==='esito'?' Se decidete di procedere, il contributo e la quota si versano ora, come indicato nella nostra email.':''}</p>
+  ${r.invio==='in corso'?'<p class="warn">Gli allegati di questa richiesta potrebbero non esserci arrivati. Scriveteci a <a href="mailto:family.historicallegacy@gmail.com">family.historicallegacy@gmail.com</a> indicando il numero della richiesta.</p>':''}
+  <h4>Andamento</h4><ul class="ev">${ev}</ul>
+  <details><summary>I dati inviati</summary>${dati||'<p>Nessun dato.</p>'}</details>
+  <details><summary>Allegati inviati (${(r.allegati||[]).length})</summary>${all?`<table class="kv">${all}</table>`:'<p>Nessun allegato.</p>'}</details>
+ </article>`;
+}
+async function carica(u){
+ $('stato').textContent='Caricamento delle richieste\u2026';$('nuova').hidden=false;
+ try{
+  const l=await mieRichieste(u);
+  $('stato').textContent=l.length?`${l.length===1?'Una richiesta':l.length+' richieste'}, dalla più recente.`:'';
+  $('lista').innerHTML=l.length?l.map(scheda).join(''):`<div class="empty"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h24l10 10v42H16Z"/><path d="M40 6v10h10M22 26h20M22 34h20M22 42h12"/></svg><h3>Non avete ancora richieste</h3><p>Compilate la richiesta del Libro di Famiglia: qui ne seguirete l'andamento, dalla valutazione del Direttivo alla consegna.</p><a class="btn p" href="modulo.html">Compila la richiesta</a></div>`;
+ }catch(e){$('stato').textContent='Non riusciamo a leggere le richieste ('+(e.code||e.message)+'). Riprovate tra poco.'}
+}
+if(!ATTIVO){$('stato').textContent='';$('gate').hidden=false;riquadroAccesso($('gate'),'Area personale','')}
+else quandoCambia(u=>{
+ $('lista').innerHTML='';$('nuova').hidden=true;
+ if(!u){$('ubar').innerHTML='';$('stato').textContent='';$('gate').hidden=false;riquadroAccesso($('gate'),'Accedete alla vostra area','Entrate con Google oppure con email e password per vedere le vostre richieste.');return}
+ barraUtente($('ubar'),u);
+ if(!u.emailVerified){$('stato').textContent='';$('gate').hidden=false;riquadroConferma($('gate'),u,v=>{$('gate').hidden=true;carica(v)});return}
+ $('gate').hidden=true;carica(u);
+});
+}
+</script>
+</body>
+</html>

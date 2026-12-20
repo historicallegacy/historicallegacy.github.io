@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modulo di richiesta</title>
-<meta name="claude:search" content="Modulo online di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app. In quattro passi si compilano la richiesta con i dati degli antenati e l'informativa privacy con i consensi, si stampano i moduli compilati per la firma e si caricano firmati insieme a documenti, fotografie e file GED, che arrivano per email all'associazione. Verde oliva e avorio, come un modulo cartaceo ben impaginato.">
+<meta name="claude:search" content="Modulo online di Historical Legacy per richiedere il Libro di Famiglia e la famiglia nell'app, dopo l'accesso con email e password o con Google. In quattro passi si compilano la richiesta con i dati degli antenati e l'informativa privacy con i consensi, si stampano i moduli compilati per la firma e si caricano firmati insieme a documenti, fotografie e file GED, che arrivano per email all'associazione. Verde oliva e avorio, come un modulo cartaceo ben impaginato.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -129,6 +129,9 @@ details.more[open]{padding-bottom:14px}
 .done-box p{margin-inline:auto}
 footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
 #stampa{display:none}
+#gate:not([hidden]){display:block;padding-block:10px 20px}
+.stepper[hidden],form[hidden]{display:none}
+.utente{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:var(--mut)}
 @media print{body>*:not(#stampa){display:none!important}#stampa{display:block!important}body{background:#fff}@page{size:A4;margin:12mm}}
 </style>
 <style id="doccss">
@@ -191,10 +194,11 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <header class="top band">
  <div class="in">
   <h1>Richiesta del Libro di Famiglia</h1>
-  <p class="lead">Compilate i due moduli, stampateli per la firma e caricateli insieme a documenti e fotografie. Nessun versamento ora: il contributo si versa solo dopo la valutazione del Direttivo. Quello che scrivete resta salvato su questo dispositivo finché non inviate la richiesta.</p>
+  <div class="utente" id="ubar" style="margin:0 0 10px"></div>
+  <p class="lead">Compilate i due moduli, stampateli per la firma e caricateli insieme a documenti e fotografie. Nessun versamento ora: il contributo si versa solo dopo la valutazione del Direttivo. Quello che scrivete resta salvato su questo dispositivo finché non inviate la richiesta; dopo l'invio la ritrovate, con il suo andamento, nella vostra <a href="area.html">area personale</a>.</p>
  </div>
 </header>
-<div class="stepper band">
+<div class="stepper band" id="stepbar">
  <ol>
   <li><button type="button" data-s="0"><i>1</i><span>La richiesta</span></button></li>
   <li><button type="button" data-s="1"><i>2</i><span>Privacy e consensi</span></button></li>
@@ -205,6 +209,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 </div>
 
 <main class="band">
+<div id="gate" hidden></div>
 <form class="in" id="f" novalidate autocomplete="on">
 <div class="hp" aria-hidden="true"><label>Sito web <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off"></label></div>
 
@@ -372,7 +377,8 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
   <svg viewBox="0 0 90 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="45" r="40"/><path d="M27 46l12 12 25-27"/></svg>
   <h2 style="margin:14px 0 12px">Richiesta inviata</h2>
   <p class="lead">Grazie. La vostra richiesta è arrivata all'Associazione. Il Direttivo la valuterà e vi scriverà all'indirizzo <b id="d_mail"></b> con la fattibilità e la previsione di scoperta genealogica. Fino ad allora non dovete versare nulla.</p>
-  <p><a class="btn s" href="index.html">Torna al sito</a></p>
+  <p id="d_area">Trovate la richiesta, con il suo andamento, nella vostra <a href="area.html">area personale</a>.</p>
+  <p><a class="btn p" href="area.html">Vai all'area personale</a> <a class="btn s" href="index.html">Torna al sito</a></p>
  </div>
 </section>
 </form>
@@ -386,6 +392,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 <h3>2. Quali dati trattiamo</h3>
 <ul>
 <li><b>Dati di chi fa la richiesta:</b> nome, recapiti, codice fiscale, dati per la ricevuta e la spedizione.</li>
+<li><b>Dati dell'account del sito:</b> email e nome; la password è conservata dal fornitore in forma cifrata e l'Associazione non la vede; chi entra con Google ci fa conoscere solo nome ed email del suo account.</li>
 <li><b>Dati dei familiari, viventi e defunti:</b> nomi, date e luoghi di nascita, matrimonio e morte, parentele, mestieri, storie e ricordi.</li>
 <li><b>Fotografie e documenti di famiglia</b>, che possono mostrare il volto delle persone.</li>
 <li><b>Dati di categorie particolari</b> (art. 9 GDPR) che compaiono nei documenti storici, per esempio l'appartenenza religiosa negli atti parrocchiali o le cause di morte.</li>
@@ -404,17 +411,18 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 </ul>
 <p>I dati di chi fa la richiesta sono necessari per valutarla e rispondere: senza di essi non possiamo procedere. Gli altri consensi sono facoltativi e si possono revocare in ogni momento, senza conseguenze sul servizio già svolto.</p>
 <h3>4. Come trattiamo i dati</h3>
-<p>Con strumenti informatici e su carta, da parte dei volontari e collaboratori dell'Associazione incaricati e tenuti alla riservatezza. Il modulo online conserva una bozza solo nel browser di chi lo compila, finché la richiesta non è inviata; l'invio arriva per email alla casella dell'Associazione. Il libro in PDF è consegnato solo alla famiglia. Nell'app il libro è protetto e cifrato e si apre solo con il codice di accesso della famiglia. Gli originali dei documenti restano di proprietà della famiglia.</p>
+<p>Con strumenti informatici e su carta, da parte dei volontari e collaboratori dell'Associazione incaricati e tenuti alla riservatezza. Il modulo online conserva una bozza solo nel browser di chi lo compila, finché la richiesta non è inviata. La richiesta inviata è conservata nell'archivio online dell'Associazione: la vedono solo chi l'ha fatta, nella sua area personale, e i membri del Direttivo; i file allegati arrivano per email alla casella dell'Associazione. Il libro in PDF è consegnato solo alla famiglia. Nell'app il libro è protetto e cifrato e si apre solo con il codice di accesso della famiglia. Gli originali dei documenti restano di proprietà della famiglia.</p>
 <h3>5. A chi possono essere comunicati</h3>
 <ul>
 <li>alla tipografia che stampa le copie del libro e al corriere che le consegna;</li>
-<li>ai fornitori di servizi informatici che usiamo per la posta, per questo modulo online, per l'archiviazione, per i programmi di genealogia e per la pubblicazione dell'app, nominati quando necessario responsabili del trattamento;</li>
+<li>ai fornitori di servizi informatici che usiamo per la posta, per gli accessi al sito e per questo modulo online (Google: Gmail, Apps Script e Firebase), per l'archiviazione, per i programmi di genealogia e per la pubblicazione dell'app, nominati quando necessario responsabili del trattamento;</li>
 <li>al consulente contabile e alle autorità, se lo richiede la legge.</li>
 </ul>
 <p>Alcuni di questi fornitori possono trattare dati anche fuori dall'Unione europea: in quel caso il trasferimento avviene con le garanzie previste dagli articoli 44-49 del GDPR (per esempio una decisione di adeguatezza o clausole contrattuali tipo). I dati non sono diffusi al di fuori della famiglia senza il vostro consenso.</p>
 <h3>6. Per quanto tempo li conserviamo</h3>
 <ul>
-<li>Le richieste che non hanno seguito: per il tempo necessario a rispondere, poi le cancelliamo.</li>
+<li>L'account del sito e lo storico delle richieste: finché l'account resta attivo; potete chiederci in ogni momento di cancellarli.</li>
+<li>Le richieste che non hanno seguito: per il tempo necessario a rispondere e a mostrarne l'esito nell'area personale, poi le cancelliamo su vostra richiesta o alla chiusura dell'account.</li>
 <li>I dati per ricevute e contabilità: per il tempo previsto dalla legge (di regola 10 anni).</li>
 <li>L'albero e il libro: finché la famiglia non ci chiede di cancellarli, così da poterli aggiornare in futuro.</li>
 <li>Le copie digitali conservate nell'archivio dell'Associazione: finché il consenso non viene revocato.</li>
@@ -425,7 +433,8 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
 
 <div id="stampa" class="doc" aria-hidden="true"></div>
 
-<script>
+<script type="module">
+import {ATTIVO,quandoCambia,riquadroAccesso,riquadroConferma,barraUtente,creaRichiesta,segnaInvio} from './hl-firebase.js';
 {
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyaWeCREZf9Oyoek1Od5p3SfWwM77fyj4w52jSc8gLSI_qNPIq2YEdxbfch8z-xlW6D/exec';
 const MAX=20*1024*1024, KEY='hl-richiesta-v1';
@@ -594,7 +603,13 @@ $('send').addEventListener('click',async()=>{
   const all=[];
   for(const [k,cat] of [['firmati','Moduli firmati'],['ged','File GED'],['doc','Documenti e foto']])for(const f of files[k])all.push({categoria:cat,nome:f.name,tipo:f.type||'application/octet-stream',dati:await b64(f)});
   const nome=val('r_nome');
-  const body=JSON.stringify({v:1,sito_web:val('sito_web'),
+  if(utente&&!idRichiesta){
+   msg('Registrazione della richiesta nella vostra area personale\u2026');
+   idRichiesta=await creaRichiesta(utente,{nome,telefono:val('r_tel'),partenza:radio('partenza'),contributo:ged()?'29,00 € + quota associativa 15,00 €':'69,00 € + quota associativa 15,00 €',
+    sezioni:sezioni().map(s=>({titolo:s.titolo,righe:s.righe.map(([k,v])=>({k:String(k),v:String(v)}))})),
+    allegati:all.map(f=>({categoria:f.categoria,nome:f.nome,byte:Math.round(f.dati.length*3/4)}))});
+  }
+  const body=JSON.stringify({v:2,sito_web:val('sito_web'),codice:idRichiesta,idToken:utente?await utente.getIdToken():'',
    richiedente:{nome,email:val('r_email'),telefono:val('r_tel'),indirizzo:[val('r_ind'),val('r_cap')].filter(Boolean).join(', ')},
    sezioni:sezioni(),
    modulo:{nome:`Moduli compilati - ${nome.replace(/[\\/:*?"<>|]/g,'')}.html`,html:standalone()},
@@ -604,13 +619,27 @@ $('send').addEventListener('click',async()=>{
   const res=await new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',ENDPOINT);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
    x.onload=()=>{try{ok(JSON.parse(x.responseText))}catch(e){ko(new Error('risposta non valida'))}};x.onerror=()=>ko(new Error('rete'));x.send(body)});
   if(!res.ok)throw new Error(res.errore||'errore');
+  if(idRichiesta)await segnaInvio(idRichiesta,'inviata').catch(()=>{});
+  $('d_area').hidden=!idRichiesta;idRichiesta='';
   try{localStorage.removeItem(KEY)}catch(e){}
   $('d_mail').textContent=val('r_email');
-  form.reset();for(const k in files)files[k]=[];show();msg('');go(4);
+  form.reset();for(const k in files)files[k]=[];show();msg('');go(4);if(utente)compila(utente);
  }catch(e){msg(`L\u2019invio non è riuscito (${e.message}). Riprovate tra poco, oppure scriveteci a family.historicallegacy@gmail.com.`,1)}
  finally{btn.disabled=false}
 });
-go(0,false);show();
+show();
+/* accesso: senza account non si compila; con email e password serve l'email confermata */
+let utente=null,idRichiesta='';
+const compila=u=>{$('r_email').value=u.email;$('r_email').readOnly=true;if(!val('r_nome')&&u.displayName)$('r_nome').value=u.displayName};
+const mostra=v=>{form.hidden=!v;$('stepbar').hidden=!v;$('gate').hidden=v};
+if(!ATTIVO){mostra(true);go(0,false)}
+else quandoCambia(u=>{
+ utente=u&&u.emailVerified?u:null;
+ if(!u){$('ubar').innerHTML='';mostra(false);riquadroAccesso($('gate'),'Accedete per fare la richiesta','Con un account potete ritrovare la richiesta e seguirne l\u2019andamento nella vostra area personale.');return}
+ barraUtente($('ubar'),u,'<a href="area.html">Area personale</a>');
+ if(!u.emailVerified){mostra(false);riquadroConferma($('gate'),u,v=>{utente=v;compila(v);mostra(true);go(0,false)});return}
+ compila(u);mostra(true);if(!$('p4').hidden)return;go(cur,false);
+});
 }
 </script>
 </body>
