@@ -61,10 +61,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:480px){nav .in{gap:12px}.brand{gap:8px}.brand svg{width:38px;height:27px}.brand b{font-size:20px;letter-spacing:.02em}#t-btn{padding:0 10px}}
 @media(max-width:340px){.brand b{font-size:17px}}
 /* pulsante con le iniziali dell'utente collegato (hl-utente.js, 20 dic 2026) */
+.hl-collegato .tema{margin-left:0}
 @media(min-width:1121px) and (max-width:1260px){.hl-collegato nav .in{gap:14px}.hl-collegato .links{gap:15px}}
 @media(max-width:1120px){#hl-utente{grid-column:3;grid-row:1;justify-self:end;margin-right:52px}}
 @media(max-width:480px){#hl-utente .hlu-b{width:36px;height:36px;font-size:13.5px}#hl-utente{margin-right:50px}}
-@media(max-width:340px){#hl-utente .hlu-b{width:32px;height:32px;font-size:12.5px}#hl-utente{margin-right:48px}}
+@media(max-width:340px){#hl-utente .hlu-b{width:32px;height:32px;font-size:12.5px}#hl-utente{margin-right:48px}.hl-collegato .brand b{font-size:16px;letter-spacing:0}}
 /* menù Download (desktop, 19 dic 2026) */
 .links{align-items:center}
 .dln{position:relative}
@@ -269,10 +270,10 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
   <a class="brand" href="#top" aria-label="Historical Legacy, inizio pagina"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
   <div class="links"><a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a><div class="dln"><button type="button" id="d-btn" aria-haspopup="true" aria-expanded="false" aria-controls="d-menu">Download</button><div id="d-menu" hidden><a href="https://historicallegacy.github.io/download/Historical-Legacy-3.2.apk" download="Historical Legacy 3.2.apk">Scarica l'app per Android</a><a href="https://historicallegacy.github.io/download/Istruzioni-app-Historical-Legacy.pdf" download>Istruzioni di installazione (PDF) Android e iPhone</a></div></div><a href="#contatti">Contatti</a></div>
   <a class="btn p accedi" href="area.html" aria-label="Accedi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Accedi</span></a>
+  <div id="hl-utente" hidden></div>
   <div class="tema"><button type="button" id="t-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="t-menu">Tema</button>
    <div id="t-menu" role="menu" aria-label="Tema del sito" hidden><button type="button" role="menuitemradio" id="t-chiaro" data-t="chiaro" aria-checked="false">Chiaro</button><button type="button" role="menuitemradio" id="t-scuro" data-t="scuro" aria-checked="false">Scuro</button><button type="button" role="menuitemradio" id="t-pred" data-t="" aria-checked="true">Predefinito</button></div>
   </div>
-  <div id="hl-utente" hidden></div>
  </div>
  <div id="m-menu" hidden>
   <a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a>
