@@ -131,6 +131,9 @@ details.more[open]{padding-bottom:14px}
 .done-box p{margin-inline:auto}
 footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14.5px}
 #stampa{display:none}
+.spam{display:flex;gap:12px;align-items:flex-start;text-align:left;max-width:620px;margin:0 auto 22px;padding:12px 16px;border:1px solid var(--sline);border-radius:14px;background:var(--sage);font-size:15.5px;color:var(--ink)}
+.spam svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linejoin:round}
+.spam b{font-weight:600}
 #gate:not([hidden]){display:block;padding-block:10px 20px}
 .stepper[hidden],form[hidden]{display:none}
 .utente{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:var(--mut)}
@@ -392,6 +395,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center
   <svg viewBox="0 0 90 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="45" r="40"/><path d="M27 46l12 12 25-27"/></svg>
   <h2 style="margin:14px 0 12px">Richiesta inviata</h2>
   <p class="lead">Grazie. La vostra richiesta è arrivata all'Associazione. Il Direttivo la valuterà e vi scriverà all'indirizzo <b id="d_mail"></b> con la fattibilità e la previsione di scoperta genealogica. Fino ad allora non dovete versare nulla.</p>
+  <p class="spam"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg><span>Le nostre email potrebbero finire nella cartella <b>Spam</b> o <b>Promozioni</b>: aggiungete <b>family.historicallegacy@gmail.com</b> ai vostri contatti e, se ne trovate una nello spam, segnatela «Non è spam».</span></p>
   <p id="d_area">Trovate la richiesta, con il suo andamento, nella vostra <a href="area.html">area personale</a>.</p>
   <p><a class="btn p" href="area.html">Vai all'area personale</a> <a class="btn s" href="index.html">Torna al sito</a></p>
  </div>
