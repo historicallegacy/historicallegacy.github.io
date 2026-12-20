@@ -1,9 +1,8 @@
 // Historical Legacy: accesso (Firebase Authentication) e archivio delle richieste (Cloud Firestore).
-// Usato da modulo.html, area.html e direttivo.html. Come creare il progetto: invio_richieste/FIREBASE.md.
-// In locale (localhost o 127.0.0.1) usa gli emulatori di Firebase con un progetto di prova, mai quello vero.
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+// Usato da modulo.html, area.html e direttivo.html. Progetto e accesso stanno in hl-auth.js. Istruzioni: firebase/FIREBASE.md.
+import { app, auth, ATTIVO, LOCALE } from './hl-auth.js';
 import {
-  getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification,
   updateProfile, signOut
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -12,24 +11,9 @@ import {
   serverTimestamp, Timestamp, arrayUnion
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-// Configurazione del progetto Firebase dell'associazione (Impostazioni progetto › Le tue app › App web).
-const CONFIG = {
-  apiKey: 'AIzaSyCXRLJKEO-OFoYEevSYsUdZVFqm2nDTp3c',
-  authDomain: 'historical-legacy.firebaseapp.com',
-  projectId: 'historical-legacy',
-  appId: '1:1093763450362:web:6d3ccd931ab62e29f15043'
-};
-
-const LOCALE = ['localhost', '127.0.0.1'].includes(location.hostname);
-export const ATTIVO = LOCALE || !!CONFIG.apiKey;
-const app = ATTIVO ? initializeApp(LOCALE ? { apiKey: 'demo', authDomain: 'localhost', projectId: 'demo-historical-legacy', appId: 'demo' } : CONFIG) : null;
-export const auth = app ? getAuth(app) : null;
+export { auth, ATTIVO };
 export const db = app ? getFirestore(app) : null;
-if (LOCALE && app) {
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-  connectFirestoreEmulator(db, '127.0.0.1', 8080);
-}
-if (auth) auth.languageCode = 'it';
+if (LOCALE && db) connectFirestoreEmulator(db, '127.0.0.1', 8080);
 
 /* stati della richiesta, nell'ordine in cui di solito si susseguono */
 export const STATI = [

@@ -40,7 +40,8 @@ nav .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-
 .brand svg{width:46px;height:32px;flex:none}
 .brand b{font:italic 500 24px/1 'Cormorant Garamond',serif;letter-spacing:.04em;white-space:nowrap}
 nav .back{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;white-space:nowrap}
-@media(max-width:520px){nav .back:first-of-type{display:none}}
+@media(max-width:520px){#nav-sito{display:none}}
+.hl-collegato #nav-area{display:none}
 nav .back:hover{color:var(--g)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
 @media(max-width:640px){nav .btn{display:none}}
@@ -166,9 +167,10 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
 <nav>
  <div class="in">
   <a class="brand" href="index.html" aria-label="Historical Legacy, torna al sito"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
-  <a class="back" href="index.html">&#8249; Torna al sito</a>
-  <a class="back" href="area.html">Area personale</a>
+  <a class="back" id="nav-sito" href="index.html">&#8249; Torna al sito</a>
+  <a class="back" id="nav-area" href="area.html">Area personale</a>
   <a class="btn p" href="modulo.html">Compila la richiesta</a>
+  <div id="hl-utente" hidden></div>
  </div>
 </nav>
 
@@ -369,5 +371,6 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  <svg aria-hidden="true"><use href="#logo"/></svg>
  Historical Legacy · Associazione di Promozione Sociale · <a href="index.html">Torna al sito</a>
 </footer>
+<script type="module" src="hl-utente.js"></script>
 </body>
 </html>
