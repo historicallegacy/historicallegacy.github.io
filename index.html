@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historical Legacy</title>
-<meta name="claude:search" content="Sito promozionale di Historical Legacy, che presenta i Libri di Famiglia stampati e l'app per Android e iPhone. Mostra cosa contiene un libro con pagine e schermate d'esempio sfogliabili, come nasce, come funziona l'app con codice di accesso e come richiederli: i pulsanti di richiesta aprono la pagina dell'associazione con il contributo e il modulo online. Un pulsante Tema in alto apre un menu per scegliere il tema chiaro, scuro o predefinito; dopo l'accesso un pulsante tondo con le iniziali apre l'area personale. Verde oliva, avorio e salvia, come una pagina di presentazione di una piccola casa editrice.">
+<meta name="claude:search" content="Sito promozionale di Historical Legacy, che presenta i Libri di Famiglia stampati e l'app per Android e iPhone. Mostra cosa contiene un libro con pagine e schermate d'esempio sfogliabili, come nasce, come funziona l'app con codice di accesso e come richiederli: i pulsanti di richiesta aprono la pagina dell'associazione con il contributo e il modulo online. Un pulsante Tema in alto apre un menu per scegliere il tema chiaro, scuro o predefinito; il pulsante Accedi porta all'area personale e, dopo l'accesso, lascia il posto a un pulsante tondo con le iniziali. Verde oliva, avorio e salvia, come una pagina di presentazione di una piccola casa editrice.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -57,12 +57,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 #t-menu button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g)}
 #t-menu button[aria-checked=true]{font-weight:600}
 #t-menu button[aria-checked=true]::before{background:var(--g);box-shadow:inset 0 0 0 2.5px var(--card)}
-@media(max-width:560px){nav .btn{display:none}.tema{margin-left:0}}
+@media(max-width:560px){.tema{margin-left:0}}
 @media(max-width:480px){nav .in{gap:12px}.brand{gap:8px}.brand svg{width:38px;height:27px}.brand b{font-size:20px;letter-spacing:.02em}#t-btn{padding:0 10px}}
 @media(max-width:340px){.brand b{font-size:17px}}
 /* pulsante con le iniziali dell'utente collegato (hl-utente.js, 20 dic 2026) */
 @media(min-width:1121px) and (max-width:1260px){.hl-collegato nav .in{gap:14px}.hl-collegato .links{gap:15px}}
-@media(max-width:1120px){#hl-utente{grid-column:3;grid-row:1;justify-self:end;margin-right:52px}.hl-collegato nav .btn{margin-right:106px}}
+@media(max-width:1120px){#hl-utente{grid-column:3;grid-row:1;justify-self:end;margin-right:52px}}
 @media(max-width:480px){#hl-utente .hlu-b{width:36px;height:36px;font-size:13.5px}#hl-utente{margin-right:50px}}
 @media(max-width:340px){#hl-utente .hlu-b{width:32px;height:32px;font-size:12.5px}#hl-utente{margin-right:48px}}
 /* menù Download (desktop, 19 dic 2026) */
@@ -97,6 +97,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
  .tema{display:none}
  #m-menu:not([hidden]){display:block;border-top:1px solid var(--line);padding:6px max(5vw,16px) 18px;max-height:calc(100vh - 66px);overflow:auto}
 }
+
+/* pulsante Accedi (20 dic 2026, al posto di «Richiedi il tuo»): porta all'area personale; dopo l'accesso lo sostituiscono le iniziali */
+nav .accedi{gap:8px}
+nav .accedi svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hl-collegato nav .accedi{display:none}
+@media(max-width:560px){nav .accedi{width:42px;min-height:42px;height:42px;padding:0;border-radius:50%;margin-right:52px}nav .accedi span{display:none}}
+@media(max-width:480px){nav .accedi{width:36px;min-height:36px;height:36px;margin-right:50px}nav .accedi svg{width:17px;height:17px}}
+@media(max-width:340px){nav .accedi{width:32px;min-height:32px;height:32px;margin-right:48px}nav .accedi svg{width:16px;height:16px}}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -260,7 +268,7 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
   <button type="button" id="m-btn" aria-label="Menù" aria-expanded="false" aria-controls="m-menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a class="brand" href="#top" aria-label="Historical Legacy, inizio pagina"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
   <div class="links"><a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a><div class="dln"><button type="button" id="d-btn" aria-haspopup="true" aria-expanded="false" aria-controls="d-menu">Download</button><div id="d-menu" hidden><a href="https://historicallegacy.github.io/download/Historical-Legacy-3.2.apk" download="Historical Legacy 3.2.apk">Scarica l'app per Android</a><a href="https://historicallegacy.github.io/download/Istruzioni-app-Historical-Legacy.pdf" download>Istruzioni di installazione (PDF) Android e iPhone</a></div></div><a href="#contatti">Contatti</a></div>
-  <a class="btn p" href="richiedi.html">Richiedi il tuo</a>
+  <a class="btn p accedi" href="area.html" aria-label="Accedi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Accedi</span></a>
   <div class="tema"><button type="button" id="t-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="t-menu">Tema</button>
    <div id="t-menu" role="menu" aria-label="Tema del sito" hidden><button type="button" role="menuitemradio" id="t-chiaro" data-t="chiaro" aria-checked="false">Chiaro</button><button type="button" role="menuitemradio" id="t-scuro" data-t="scuro" aria-checked="false">Scuro</button><button type="button" role="menuitemradio" id="t-pred" data-t="" aria-checked="true">Predefinito</button></div>
   </div>
