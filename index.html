@@ -43,7 +43,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .links a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0}
 .links a:hover{color:var(--g)}
-@media(max-width:1060px){.links{display:none}}
+@media(max-width:1120px){.links{display:none}}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .brand b,nav .btn{white-space:nowrap}
 .tema{position:relative;flex:none;margin-left:-8px}
@@ -60,6 +60,36 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:560px){nav .btn{display:none}.tema{margin-left:0}}
 @media(max-width:480px){nav .in{gap:12px}.brand{gap:8px}.brand svg{width:38px;height:27px}.brand b{font-size:20px;letter-spacing:.02em}#t-btn{padding:0 10px}}
 @media(max-width:340px){.brand b{font-size:17px}}
+/* menù Download (desktop, 19 dic 2026) */
+.links{align-items:center}
+.dln{position:relative}
+#d-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 0;border:0;background:none;color:var(--ink);font:16px 'Source Serif 4',serif;cursor:pointer}
+#d-btn:hover{color:var(--g)}
+#d-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#d-btn[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
+#d-menu{position:absolute;left:-12px;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+#d-menu[hidden]{display:none}
+#d-menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink);font-size:15.5px;text-decoration:none;white-space:nowrap}
+#d-menu a:hover,#d-menu a:focus-visible{background:var(--sage);color:var(--ink)}
+/* telefono e schermi stretti: logo al centro, menù a tre linee a sinistra (19 dic 2026) */
+#m-btn,#m-menu{display:none}
+#m-btn .x,#m-btn[aria-expanded=true] .l{display:none}
+#m-btn[aria-expanded=true] .x{display:block}
+#m-menu a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-size:17px;text-decoration:none;border-bottom:1px solid var(--line)}
+#m-menu a.sub{padding-left:18px;font-size:16px;color:var(--g)}
+#m-menu .mh{margin:16px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#m-menu .mt{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+#m-menu .mt button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:15px 'Source Serif 4',serif;cursor:pointer}
+#m-menu .mt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--bg);font-weight:600}
+@media(max-width:1120px){
+ nav .in{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+ #m-btn{display:inline-flex;align-items:center;justify-content:center;justify-self:start;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+ #m-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .brand{margin-right:0;justify-self:center}
+ nav .btn{justify-self:end}
+ .tema{display:none}
+ #m-menu:not([hidden]){display:block;border-top:1px solid var(--line);padding:6px max(5vw,16px) 18px;max-height:calc(100vh - 66px);overflow:auto}
+}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -220,12 +250,22 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
 
 <nav>
  <div class="in">
+  <button type="button" id="m-btn" aria-label="Menù" aria-expanded="false" aria-controls="m-menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a class="brand" href="#top" aria-label="Historical Legacy, inizio pagina"><svg aria-hidden="true"><use href="#logo"/></svg><b>Historical Legacy</b></a>
-  <div class="links"><a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a><a href="#contatti">Contatti</a></div>
+  <div class="links"><a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a><div class="dln"><button type="button" id="d-btn" aria-haspopup="true" aria-expanded="false" aria-controls="d-menu">Download</button><div id="d-menu" hidden><a href="https://historicallegacy.github.io/download/Historical-Legacy-3.1.apk" download="Historical Legacy 3.1.apk">Scarica l'app per Android</a><a href="https://historicallegacy.github.io/download/Istruzioni-app-Historical-Legacy.pdf" download>Istruzioni di installazione (PDF) Android e iPhone</a></div></div><a href="#contatti">Contatti</a></div>
   <a class="btn p" href="#contatti">Richiedi il tuo</a>
   <div class="tema"><button type="button" id="t-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="t-menu">Tema</button>
    <div id="t-menu" role="menu" aria-label="Tema del sito" hidden><button type="button" role="menuitemradio" id="t-chiaro" data-t="chiaro" aria-checked="false">Chiaro</button><button type="button" role="menuitemradio" id="t-scuro" data-t="scuro" aria-checked="false">Scuro</button><button type="button" role="menuitemradio" id="t-pred" data-t="" aria-checked="true">Predefinito</button></div>
   </div>
+ </div>
+ <div id="m-menu" hidden>
+  <a href="#libro">Il libro</a><a href="#pagine">Esempi</a><a href="#come">Come nasce</a><a href="#app">L'app</a>
+  <p class="mh">Download</p>
+  <a class="sub" href="https://historicallegacy.github.io/download/Historical-Legacy-3.1.apk" download="Historical Legacy 3.1.apk">Scarica l'app per Android</a>
+  <a class="sub" href="https://historicallegacy.github.io/download/Istruzioni-app-Historical-Legacy.pdf" download>Istruzioni di installazione (PDF) Android e iPhone</a>
+  <a href="#contatti">Contatti</a>
+  <p class="mh" id="mt-l">Tema</p>
+  <div class="mt" role="group" aria-labelledby="mt-l"><button type="button" data-t="chiaro" aria-pressed="false">Chiaro</button><button type="button" data-t="scuro" aria-pressed="false">Scuro</button><button type="button" data-t="" aria-pressed="true">Predefinito</button></div>
  </div>
 </nav>
 
@@ -429,10 +469,31 @@ footer svg{width:58px;height:40px;color:var(--g);display:block;margin:0 auto 6px
  btn.addEventListener('click',()=>open(menu.hidden));
  items.forEach(x=>x.addEventListener('click',()=>{
   const t=x.dataset.t;
-  if(t)document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema;
-  items.forEach(y=>y.setAttribute('aria-checked',String(y===x)));
+  tema(t);
   open(false);btn.focus({preventScroll:true});
  }));
+ /* il tema si sceglie dal menù Tema (desktop) o dal menù a tre linee (telefono): i due restano allineati */
+ function tema(t){
+  if(t)document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema;
+  items.forEach(y=>y.setAttribute('aria-checked',String(y.dataset.t===t)));
+  document.querySelectorAll('#m-menu [data-t]').forEach(y=>y.setAttribute('aria-pressed',String(y.dataset.t===t)));
+ }
+ document.querySelectorAll('#m-menu [data-t]').forEach(x=>x.addEventListener('click',()=>tema(x.dataset.t)));
+ /* menù Download (desktop) */
+ const db=document.getElementById('d-btn'),dm=document.getElementById('d-menu');
+ const dOpen=v=>{dm.hidden=!v;db.setAttribute('aria-expanded',String(v))};
+ db.addEventListener('click',()=>dOpen(dm.hidden));
+ dm.addEventListener('click',e=>{if(e.target.closest('a'))dOpen(false)});
+ document.addEventListener('click',e=>{if(!dm.hidden&&!e.target.closest('.dln'))dOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dm.hidden){dOpen(false);db.focus({preventScroll:true})}});
+ /* menù a tre linee (telefono) */
+ const mb=document.getElementById('m-btn'),mm=document.getElementById('m-menu');
+ const mOpen=v=>{mm.hidden=!v;mb.setAttribute('aria-expanded',String(v));mb.setAttribute('aria-label',v?'Chiudi il menù':'Menù')};
+ mb.addEventListener('click',()=>mOpen(mm.hidden));
+ mm.addEventListener('click',e=>{if(e.target.closest('a'))mOpen(false)});
+ document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav'))mOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden){mOpen(false);mb.focus({preventScroll:true})}});
+ matchMedia('(min-width:1121px)').addEventListener('change',e=>{if(e.matches)mOpen(false)});
  menu.addEventListener('keydown',e=>{
   const i=items.indexOf(document.activeElement);
   if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus()}
