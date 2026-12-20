@@ -146,7 +146,7 @@ function scheda(r){
  const chiusa=CHIUSI.some(s=>s.k===r.stato), i=STATI.findIndex(s=>s.k===r.stato), st=stato(r.stato);
  const track=STATI.map((s,k)=>`<li class="${!chiusa&&k<i?'ok':''}${!chiusa&&k===i?' ok now':''}"${!chiusa&&k===i?' aria-current="step"':''}>${s.t}</li>`).join('');
  const ev=[...(r.eventi||[])].reverse().map(e=>`<li><time>${data(e.data)}</time><span>${esc(stato(e.stato).t)}</span>${e.nota?`<span class="n">${esc(e.nota)}</span>`:''}</li>`).join('');
- const dati=(r.sezioni||[]).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
+ const dati=(r.sezioni||[]).filter(s=>(s.righe||[]).some(x=>x.v)).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
  const all=(r.allegati||[]).map(a=>`<tr><td>${esc(a.categoria)}</td><td>${esc(a.nome)} (${B(a.byte||0)})</td></tr>`).join('');
  return `<article class="req${chiusa?' chiusa':''}" aria-labelledby="h-${esc(r.id)}">
   <header><div><h3 id="h-${esc(r.id)}">Richiesta n. ${esc(codice(r.id))}</h3><p>Inviata il ${data(r.creata)} · ${esc(r.partenza||'')}${r.contributo?' · contributo '+esc(r.contributo):''}</p></div><span class="badge${chiusa?' chiusa':''}">${esc(st.t)}</span></header>

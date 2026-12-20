@@ -141,7 +141,7 @@ function chips(){
  $('chips').innerHTML=[['aperte','Da seguire'],...TUTTI.map(s=>[s.k,s.t]),['tutte','Tutte']].filter(([k])=>['aperte','tutte'].includes(k)||n(k)).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===filtro}">${t}<i>${n(k)}</i></button>`).join('');
 }
 function riga(r){
- const st=stato(r.stato),sezioni=(r.sezioni||[]).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
+ const st=stato(r.stato),sezioni=(r.sezioni||[]).filter(s=>(s.righe||[]).some(x=>x.v)).map(s=>`<table class="kv"><caption>${esc(s.titolo)}</caption>${(s.righe||[]).map(x=>`<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`).join('');
  const all=(r.allegati||[]).map(a=>`<tr><td>${esc(a.categoria)}</td><td>${esc(a.nome)} (${B(a.byte||0)})</td></tr>`).join('');
  const ev=[...(r.eventi||[])].reverse().map(e=>`<li><time>${data(e.data)}</time>${esc(stato(e.stato).t)}${e.da?` · ${esc(e.da)}`:''}${e.nota?`<span class="n">${esc(e.nota)}</span>`:''}</li>`).join('');
  return `<details class="req" data-id="${esc(r.id)}"><summary><span class="cod">${esc(codice(r.id))}</span><span><b>${esc(r.nome)}</b><small>${data(r.creata)} · ${esc(r.partenza||'')}</small></span><span class="badge ${esc(r.stato)}${CHIUSI.some(s=>s.k===r.stato)?' off':''}">${esc(st.t)}</span></summary>
